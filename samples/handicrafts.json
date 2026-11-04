@@ -1,0 +1,74 @@
+{
+  "shop": "Shilpa Crafts",
+  "exported_at": "2026-10-27T10:00:00+05:30",
+  "products": [
+    {
+      "sku": "SC-11",
+      "title": "Brass Diya",
+      "vendor": "Shilpa Crafts",
+      "product_type": "Home decor",
+      "color": "Antique brass",
+      "size": "10 cm",
+      "price": "650.00",
+      "description": "Hand-cast oil lamp with a peacock handle",
+      "tags": [
+        "diwali",
+        "brass"
+      ]
+    },
+    {
+      "sku": "SC-12",
+      "title": "Channapatna Toy Train",
+      "vendor": "Shilpa Crafts",
+      "product_type": "Toys",
+      "color": "Red, Yellow",
+      "material": "Ivory wood with lac colours",
+      "price": "1,150.00",
+      "description": "Three-carriage wooden pull-along train",
+      "tags": [
+        "kids",
+        "wooden"
+      ]
+    },
+    {
+      "sku": "SC-13",
+      "title": "Madhubani Painting — Fish Pair",
+      "vendor": "Mithila Art House",
+      "product_type": "Wall art",
+      "size": "30 x 40 cm",
+      "material": "Natural colours on handmade paper",
+      "price": "2,800.00",
+      "description": "Two fish in black and red line work",
+      "tags": [
+        "painting"
+      ]
+    },
+    {
+      "sku": "SC-14",
+      "title": "Blue Pottery Vase",
+      "vendor": "Jaipur Blue",
+      "product_type": "Home decor",
+      "color": "Cobalt blue and white",
+      "size": "25 cm",
+      "price": "1,450.00",
+      "description": "Quartz-clay vase with floral pattern",
+      "tags": [
+        "pottery",
+        "jaipur"
+      ]
+    },
+    {
+      "sku": "SC-15",
+      "title": "Terracotta Planter",
+      "vendor": "Shilpa Crafts",
+      "product_type": "Garden",
+      "size": "Small / Large",
+      "material": "Terracotta",
+      "price": "480.00",
+      "description": "Hand-thrown pot with a drainage hole",
+      "tags": [
+        "garden"
+      ]
+    }
+  ]
+}
