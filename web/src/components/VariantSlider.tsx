@@ -113,7 +113,7 @@ export function VariantSlider({ count, index, onIndexChange, renderSlide, onSlid
                 key={i}
                 className={cn(
                   'h-[3px] rounded-full transition-[width,background-color] duration-300 ease-out',
-                  i === index ? 'w-4 bg-ink' : 'w-1.5 bg-ink/25',
+                  i === index ? 'w-4 bg-brand' : 'w-1.5 bg-ink/25',
                 )}
               />
             ))}

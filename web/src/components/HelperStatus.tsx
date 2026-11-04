@@ -18,14 +18,14 @@ export function HelperStatus() {
           tabIndex={0}
           className="inline-flex h-9 min-w-9 items-center justify-center gap-2 rounded-full border bg-tile px-2.5 text-sm text-muted-foreground shadow-sm outline-ring focus-visible:outline-2 sm:px-3.5"
         >
-          <span className={cn('size-2 rounded-full', online ? 'pulse-dot bg-ink' : 'bg-greycard')} />
-          <span className="max-sm:sr-only">{online ? 'Image helper on' : 'Image helper off'}</span>
+          <span className={cn('size-2 rounded-full', online ? 'pulse-dot bg-brand' : 'bg-greycard')} />
+          <span className="max-sm:sr-only">{online ? 'Your Mac is on' : 'Your Mac is off'}</span>
         </span>
       </TooltipTrigger>
       <TooltipContent className="max-w-64">
         {online
-          ? 'Your Mac is making images and reading files.'
-          : "Images and file reading wait until the image helper on your Mac is running. Nothing is lost while it's off."}
+          ? 'Your Mac is ready to make photos and read your files.'
+          : "Photos and files wait here until your Mac is back on. Nothing is lost."}
       </TooltipContent>
     </Tooltip>
   )

@@ -36,7 +36,7 @@ export function PublicCatalog() {
                 covers={covers}
                 paper={paperFor(catalog.id)}
                 eager
-                className="rounded-[1.5rem] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.35)] md:order-2"
+                className="rounded-[1.5rem] shadow-[0_30px_60px_-30px_rgb(8_52_52/0.45)] md:order-2"
               />
             )}
             <div className="grid content-end gap-5 md:order-1 md:pb-1">

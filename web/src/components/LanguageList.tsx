@@ -13,7 +13,7 @@ export function LanguageList({ className }: { className?: string }) {
           lang={l.lang}
           title={l.name}
           {...textProps(l.native)}
-          className="rounded-full border bg-white px-3 py-1 text-sm text-ink/75"
+          className="rounded-full border bg-tile px-3 py-1 text-sm text-ink/75"
         >
           {l.native}
           {l.native !== l.name && (

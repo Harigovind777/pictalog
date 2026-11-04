@@ -15,14 +15,14 @@ export function FloatingShowcase({ className }: { className?: string }) {
   const { ref, 'data-developed': developed } = useDevelop()
   return (
     <div ref={ref} className={cn('relative aspect-square w-full max-w-md', className)} aria-hidden>
-      <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgb(0_0_0/0.06),transparent_65%)]" />
+      <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgb(14_118_115/0.12),transparent_65%)]" />
       <div className="spin-slow absolute inset-[8%] rounded-full border-2 border-dashed border-ink/15" />
       <div className="absolute top-[46%] left-[46%] grid grid-cols-3 gap-2">
         {Array.from({ length: 9 }).map((_, i) => (
           <span key={i} className="size-1.5 rounded-full bg-ink/25" />
         ))}
       </div>
-      <div className="absolute bottom-[10%] left-[8%] size-14 rounded-2xl bg-ink shadow-accent-lg" />
+      <div className="absolute bottom-[10%] left-[8%] size-14 rounded-2xl bg-brand shadow-accent-lg" />
       {TILES.map((tile, i) => {
         const s = SHOWCASE[i]
         return (

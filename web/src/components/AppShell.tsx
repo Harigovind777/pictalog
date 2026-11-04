@@ -18,16 +18,16 @@ const FLOATING = {
   y: 8,
   paddingLeft: 16,
   paddingRight: 16,
-  backgroundColor: 'rgba(255, 255, 255, 0.82)',
-  boxShadow: '0 0 0 1px rgb(15 23 42 / 0.05), 0 1px 1px rgb(15 23 42 / 0.04), 0 16px 48px -12px rgb(15 23 42 / 0.18)',
+  backgroundColor: 'rgba(250, 253, 252, 0.82)',
+  boxShadow: '0 0 0 1px rgb(8 52 52 / 0.07), 0 1px 1px rgb(8 52 52 / 0.05), 0 16px 48px -12px rgb(8 52 52 / 0.22)',
 }
 const DOCKED = {
   maxWidth: '80rem',
   y: 0,
   paddingLeft: 8,
   paddingRight: 8,
-  backgroundColor: 'rgba(250, 250, 250, 0)',
-  boxShadow: '0 0 0 0px rgb(15 23 42 / 0), 0 0 0 0 rgb(15 23 42 / 0), 0 0 0 0 rgb(15 23 42 / 0)',
+  backgroundColor: 'rgba(250, 253, 252, 0)',
+  boxShadow: '0 0 0 0px rgb(8 52 52 / 0), 0 0 0 0 rgb(8 52 52 / 0), 0 0 0 0 rgb(8 52 52 / 0)',
 }
 
 export function AppShell() {
@@ -61,7 +61,7 @@ export function AppShell() {
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 0.85, opacity: 1, transition: { duration: 2.4, ease: easeOut, opacity: { delay: 0.15 } } }}
             exit={{ scaleX: 1, opacity: 0, transition: { duration: 0.35 } }}
-            className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-ink"
+            className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-brand"
             aria-hidden
           />
         )}

@@ -1,4 +1,4 @@
-/** The grey seamless papers a catalog can be shot on (defined in index.css). */
+/** The pale seamless papers a catalog can be shot on (defined in index.css). */
 export const PAPERS = ['chalk', 'pearl', 'silver', 'ash', 'smoke', 'stone'] as const
 export type Paper = (typeof PAPERS)[number]
 

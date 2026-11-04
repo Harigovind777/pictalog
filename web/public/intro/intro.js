@@ -1,6 +1,6 @@
 // The launch intro, "The Shot" (styles in intro.css). Pictalog makes product photographs, so it opens like a camera:
 // focus brackets close in on the name while it hunts into focus, the shutter fires, and the aperture opens onto the
-// app. It runs before the app's own code, so the first thing on screen is black and then the name, never a blank page.
+// app. It runs before the app's own code, so the first thing on screen is deep teal and then the name, never a blank page.
 // It plays in the phone and desktop apps (index.html gets data-intro="on" from VITE_INTRO) or with ?intro in the URL.
 // The shutter only fires once the app has said its first screen is ready (window "pictalog:ready"); until then the
 // brackets keep breathing, like a camera waiting for focus.
@@ -17,8 +17,8 @@
   intro.innerHTML =
     '<div class="intro-scene"><div class="intro-frame"></div>' +
     '<div class="intro-word">P<span class="intro-i">ı<span class="intro-lens"></span></span>ctalog</div></div>' +
-    '<svg class="intro-iris" style="display:none"><path fill="#000" fill-rule="evenodd"/>' +
-    '<g stroke="#3d3d3d" stroke-width="1.5" stroke-linecap="round"></g></svg>' +
+    '<svg class="intro-iris" style="display:none"><path fill="#06292b" fill-rule="evenodd"/>' +
+    '<g stroke="#1f6b6a" stroke-width="1.5" stroke-linecap="round"></g></svg>' +
     '<div class="intro-flash"></div>'
   html.classList.add('intro-play')
   document.body.insertBefore(intro, document.body.firstChild)

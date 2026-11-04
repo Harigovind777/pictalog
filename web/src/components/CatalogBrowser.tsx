@@ -52,14 +52,14 @@ export function CatalogBrowser({ products, currency, paper, ...actions }: Props)
                 onClick={() => setCategory(c)}
                 className={cn(
                   'relative h-9 shrink-0 rounded-full px-4 text-sm font-medium transition-colors outline-ring first-letter:uppercase focus-visible:outline-2',
-                  category === c ? 'text-white' : 'text-muted-foreground hover:text-foreground',
+                  category === c ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 {category === c && (
                   <motion.span
                     layoutId="category-pill"
                     transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
-                    className="absolute inset-0 rounded-full bg-ink shadow-md"
+                    className="absolute inset-0 rounded-full bg-brand shadow-md"
                   />
                 )}
                 <span className="relative">{c ?? 'All'}</span>

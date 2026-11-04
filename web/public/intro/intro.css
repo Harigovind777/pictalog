@@ -10,10 +10,10 @@
   font-display: block;
 }
 
-/* While the intro plays, everything behind it is black: no white flash between the launch screen and the app. */
+/* While the intro plays, everything behind it is the deepest teal: no white flash between the launch screen and the app. */
 html.intro-play,
 html.intro-play body {
-  background: #000;
+  background: #06292b;
 }
 html.intro-play body {
   overflow: hidden;
@@ -28,13 +28,13 @@ html.intro-play body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* The viewfinder: black, with the name in the middle. Removed the moment the shutter closes. */
+/* The viewfinder: deep teal, with the name in the middle. Removed the moment the shutter closes. */
 .intro-scene {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  background: radial-gradient(70% 55% at 50% 50%, #141414, #000 70%);
+  background: radial-gradient(70% 55% at 50% 50%, #0e4a4b, #06292b 70%);
 }
 
 /* The name, exactly as the logo sets it: wide, heavy, the i-dot a lens ring. It hunts for focus, then snaps sharp. */

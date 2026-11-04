@@ -93,7 +93,7 @@ export function CatalogCover({ covers, paper, className, emptyText = 'No photos 
               loading={eager ? 'eager' : 'lazy'}
               decoding="async"
               data-developed={developed}
-              className="develop size-full rounded-xl bg-tile object-cover shadow-[0_10px_24px_-10px_rgb(0_0_0/0.45)]"
+              className="develop size-full rounded-xl bg-tile object-cover shadow-[0_10px_24px_-10px_rgb(8_52_52/0.5)]"
               style={{ transitionDelay: `${i * 180}ms` }}
             />
           </span>

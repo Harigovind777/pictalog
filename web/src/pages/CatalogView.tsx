@@ -100,8 +100,8 @@ export function CatalogView() {
 
   const status = making
     ? helperOnline === false
-      ? 'Waiting for the image helper on your Mac'
-      : 'Making images'
+      ? 'Waiting for your Mac to wake up'
+      : 'Making your photos'
     : null
 
   return (
@@ -122,7 +122,7 @@ export function CatalogView() {
             morph
             eager
             emptyText="The cover fills in as photos are made"
-            className="rounded-[1.5rem] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.35)] md:order-2"
+            className="rounded-[1.5rem] shadow-[0_30px_60px_-30px_rgb(8_52_52/0.45)] md:order-2"
           />
         )}
         <div className="grid content-end gap-5 md:order-1 md:pb-1">
@@ -143,7 +143,7 @@ export function CatalogView() {
             <div className="grid max-w-md gap-2" role="status">
               <div className="flex justify-between gap-4 text-sm">
                 <span className="inline-flex items-center gap-2 font-medium">
-                  <span className={helperOnline === false ? 'size-1.5 rounded-full bg-greycard' : 'pulse-dot size-1.5 rounded-full bg-ink'} aria-hidden />
+                  <span className={helperOnline === false ? 'size-1.5 rounded-full bg-greycard' : 'pulse-dot size-1.5 rounded-full bg-brand'} aria-hidden />
                   {status}
                 </span>
                 <span className="text-muted-foreground tabular-nums">
@@ -155,7 +155,7 @@ export function CatalogView() {
                   initial={false}
                   animate={{ scaleX: progress.done / progress.total }}
                   transition={{ duration: 0.8, ease: easeOut }}
-                  className="h-full origin-left bg-ink"
+                  className="h-full origin-left bg-brand"
                 />
               </div>
             </div>

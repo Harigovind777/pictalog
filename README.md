@@ -84,13 +84,13 @@ node web/e2e/flow.mjs /tmp/shots samples/apparel.xlsx   # click through the real
 
 Design: `docs/superpowers/specs/2026-10-17-pictalog-design.md`. Notes from testing the AI models: `spike/NOTES.md`.
 
-The look is black and white, with colour kept for the product photos alone: photos sit on grey studio paper and
-develop from black-and-white into colour as they come into view (tokens in `web/src/index.css`). The app speaks in
-Mona Sans; a catalog's own words (catalog and product names) are set in Bodoni Moda, like a printed lookbook.
-Catalogs sit on a shelf of magazine-style covers; screens slide like a phone app and a cover grows into its catalog's
-page (browser view transitions, `web/src/lib/page-transitions.ts`); each product's sizes and colours are photos you
-swipe through (`VariantSlider`). Each screen's data loads before it slides in, and touching a cover starts loading
-its catalog. Animated pieces come
+The look is deep teal (tokens in `web/src/index.css`): photos sit on pale studio paper and develop from black-and-white
+into colour as they come into view. The app speaks in Mona Sans; a catalog's own words (catalog and product names) are
+set in Bodoni Moda, like a printed lookbook. Catalogs sit on a shelf of magazine-style covers that tip back with a 3D
+pin when you point at them; screens slide like a phone app and a cover grows into its catalog's page (browser view
+transitions, `web/src/lib/page-transitions.ts`); each product's sizes and colours are photos you swipe through
+(`VariantSlider`). Each screen's data loads before it slides in, and touching a cover starts loading its catalog.
+Animated pieces come
 from [Aceternity UI](https://ui.aceternity.com/components), added with `npx shadcn@latest add @aceternity/<name>` into
 `web/src/components/ui/` and adapted there (each notes its changes). The apps open with a short intro
 (`web/public/intro/`, switched on by `VITE_INTRO=on` in `web/.env.ios`; add `?intro` to any web address to preview it).

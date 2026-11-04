@@ -41,14 +41,14 @@ export function VariantChips({ product, index, onSelect }: { product: Product; i
           onClick={() => onSelect(i)}
           className={cn(
             'relative h-9 rounded-full px-3.5 text-sm font-medium transition-colors duration-200 outline-ring focus-visible:outline-2',
-            i === index ? 'text-white' : 'border bg-tile text-ink/70 hover:border-ink/30 hover:text-ink',
+            i === index ? 'text-primary-foreground' : 'border bg-tile text-ink/70 hover:border-brand/40 hover:text-ink',
           )}
         >
           {i === index && (
             <motion.span
               layoutId={`chip-${product.id}`}
               transition={{ type: 'spring', bounce: 0.18, duration: 0.45 }}
-              className="absolute inset-0 rounded-full bg-ink"
+              className="absolute inset-0 rounded-full bg-brand"
             />
           )}
           <span className="relative">{labels[i]}</span>
@@ -110,7 +110,7 @@ export function ProductCard({ product, currency, paper, onOpen, helperOnline, re
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              {onRegenerate && <DropdownMenuItem onSelect={() => onRegenerate(variant.id)}>Make a new image</DropdownMenuItem>}
+              {onRegenerate && <DropdownMenuItem onSelect={() => onRegenerate(variant.id)}>Try another photo</DropdownMenuItem>}
               {onUpload && <DropdownMenuItem onSelect={photo.pick}>Upload your own photo</DropdownMenuItem>}
             </DropdownMenuContent>
           </DropdownMenu>

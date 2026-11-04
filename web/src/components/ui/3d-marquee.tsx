@@ -58,7 +58,7 @@ export const ThreeDMarquee = ({
                         ease: "easeInOut",
                       }}
                       data-paper={image.paper}
-                      className="paper aspect-square w-[400px] overflow-hidden rounded-2xl shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)]"
+                      className="paper aspect-square w-[400px] overflow-hidden rounded-2xl shadow-[0_24px_60px_-20px_rgb(8_52_52/0.7)]"
                     >
                       <img src={image.src} alt="" className="on-paper size-full scale-90 object-contain" width={360} height={360} />
                     </motion.div>

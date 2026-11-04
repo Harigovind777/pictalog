@@ -188,7 +188,7 @@ export function PlaceholdersAndVanishInput({
     <form
       role="search"
       className={cn(
-        "w-full relative bg-white h-12 rounded-full overflow-hidden border shadow-sm transition duration-200 focus-within:border-brand/40 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background",
+        "w-full relative bg-tile h-12 rounded-full overflow-hidden border shadow-sm transition duration-200 focus-within:border-brand/40 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background",
         className
       )}
       onSubmit={handleSubmit}
@@ -223,7 +223,7 @@ export function PlaceholdersAndVanishInput({
         disabled={!value}
         type="submit"
         aria-label="Clear search"
-        className="absolute right-2 top-1/2 z-50 -translate-y-1/2 h-8 w-8 rounded-full bg-ink shadow-accent transition duration-200 flex items-center justify-center disabled:pointer-events-none disabled:scale-75 disabled:opacity-0"
+        className="absolute right-2 top-1/2 z-50 -translate-y-1/2 h-8 w-8 rounded-full bg-brand shadow-accent transition duration-200 flex items-center justify-center disabled:pointer-events-none disabled:scale-75 disabled:opacity-0"
       >
         <motion.svg
           xmlns="http://www.w3.org/2000/svg"

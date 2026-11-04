@@ -62,8 +62,8 @@ export function ContainerTextFlip({
       transition={{ duration: animationDuration / 2000 }}
       className={cn(
         "relative inline-block rounded-xl pt-1 pb-2 text-center whitespace-nowrap text-ink",
-        "[background:linear-gradient(to_bottom,#ffffff,#ececec)]",
-        "shadow-[inset_0_-1px_#d0d0d0,inset_0_0_0_1px_#dadada,0_6px_16px_rgb(0_0_0/0.08)]",
+        "[background:linear-gradient(to_bottom,#fafdfc,#d3e7e2)]",
+        "shadow-[inset_0_-1px_#b9d1cd,inset_0_0_0_1px_#c6dcd7,0_6px_16px_rgb(8_52_52/0.1)]",
         className,
       )}
       key={words[currentWordIndex]}

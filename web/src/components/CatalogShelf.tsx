@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { PinContainer } from '@/components/ui/3d-pin'
 import { Button } from '@/components/ui/button'
 import { assetUrl } from '@/lib/api'
 import { shelfMemory } from '@/lib/page-transitions'
@@ -94,16 +95,18 @@ export function CatalogShelf({ catalogs, onNew }: { catalogs: CatalogSummary[]; 
               onFocus={() => prefetch(c.id)}
               className="group grid gap-4 rounded-[1.75rem] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
             >
-              <CatalogCover
-                paper={paperFor(c.id)}
-                covers={c.covers.map((cover) => ({ ...cover, url: assetUrl(cover.url) ?? cover.url }))}
-                emptyText={c.product_count === 0 ? 'Upload a product list to fill this catalog' : 'The cover fills in as photos are made'}
-                title={c.name}
-                morph={opening === c.id}
-                parallax
-                eager={i < 4}
-                className="aspect-[4/5] rounded-[1.5rem] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.35)]"
-              />
+              <PinContainer title="Open catalog" active={i === active}>
+                <CatalogCover
+                  paper={paperFor(c.id)}
+                  covers={c.covers.map((cover) => ({ ...cover, url: assetUrl(cover.url) ?? cover.url }))}
+                  emptyText={c.product_count === 0 ? 'Upload a product list to fill this catalog' : 'The cover fills in as photos are made'}
+                  title={c.name}
+                  morph={opening === c.id}
+                  parallax
+                  eager={i < 4}
+                  className="aspect-[4/5] rounded-[1.5rem] shadow-[0_30px_60px_-30px_rgb(8_52_52/0.45)]"
+                />
+              </PinContainer>
               <p className="px-1 text-sm text-muted-foreground">
                 {plural(c.product_count, 'product', 'products')}
                 {c.variant_count > c.product_count && ` in ${plural(c.variant_count, 'size or colour', 'sizes and colours')}`}
@@ -123,7 +126,7 @@ export function CatalogShelf({ catalogs, onNew }: { catalogs: CatalogSummary[]; 
               <span className="absolute inset-x-[7%] top-[6%] font-catalog text-[11cqw] leading-[0.95] tracking-[-0.025em] text-ink/40 transition-colors duration-300 group-hover:text-ink">
                 New catalog
               </span>
-              <span className="grid size-16 place-items-center rounded-full bg-ink text-white shadow-accent-lg transition-transform duration-300 group-hover:scale-110">
+              <span className="grid size-16 place-items-center rounded-full bg-brand text-primary-foreground shadow-accent-lg transition-transform duration-300 group-hover:scale-110">
                 <Plus className="size-6" />
               </span>
             </span>
@@ -138,7 +141,7 @@ export function CatalogShelf({ catalogs, onNew }: { catalogs: CatalogSummary[]; 
           {active + 1} of {total}
         </span>
         <div className="relative h-0.5 flex-1 overflow-hidden rounded-full bg-ink/10" aria-hidden>
-          <motion.div style={{ x: thumbX, width: `${100 / total}%` }} className="absolute inset-y-0 left-0 rounded-full bg-ink" />
+          <motion.div style={{ x: thumbX, width: `${100 / total}%` }} className="absolute inset-y-0 left-0 rounded-full bg-brand" />
         </div>
         <div className="flex gap-2 pointer-coarse:hidden">
           <Button variant="outline" size="icon-sm" aria-label="Previous catalog" disabled={active === 0} onClick={() => go(-1)}>

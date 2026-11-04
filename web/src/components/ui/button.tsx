@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-ink text-white shadow-sm hover:-translate-y-0.5 hover:bg-[#262626] hover:shadow-accent-lg",
+          "bg-brand text-primary-foreground shadow-sm hover:-translate-y-0.5 hover:bg-brand-2 hover:shadow-accent-lg",
         outline:
           "border-border bg-tile text-foreground hover:border-brand/30 hover:shadow-md aria-expanded:border-brand/30",
         secondary:
@@ -20,7 +20,7 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:ring-destructive/40",
         link: "text-brand underline-offset-4 hover:underline",
         /** On the dark inverted sections. */
-        inverse: "bg-white text-ink shadow-sm hover:-translate-y-0.5 hover:shadow-xl",
+        inverse: "bg-tile text-ink shadow-sm hover:-translate-y-0.5 hover:shadow-xl",
       },
       size: {
         default: "h-11 gap-2 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",

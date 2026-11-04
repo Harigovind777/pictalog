@@ -89,33 +89,34 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
-    --shadow-md: 0 4px 10px -2px rgb(0 0 0 / 0.07);
-    --shadow-lg: 0 12px 24px -8px rgb(0 0 0 / 0.12);
-    --shadow-xl: 0 24px 48px -16px rgb(0 0 0 / 0.22);
-    --shadow-accent: 0 6px 16px -6px rgb(0 0 0 / 0.45);
-    --shadow-accent-lg: 0 12px 28px -10px rgb(0 0 0 / 0.55);
+    --shadow-sm: 0 1px 2px rgb(8 52 52 / 0.07);
+    --shadow-md: 0 4px 10px -2px rgb(8 52 52 / 0.1);
+    --shadow-lg: 0 12px 24px -8px rgb(8 52 52 / 0.16);
+    --shadow-xl: 0 24px 48px -16px rgb(8 52 52 / 0.28);
+    --shadow-accent: 0 6px 16px -6px rgb(8 52 52 / 0.5);
+    --shadow-accent-lg: 0 12px 28px -10px rgb(8 52 52 / 0.6);
 }
 
 :root {
-    /* Black and white, and nothing else: the only colour in Pictalog is in the product photos. The floor is a
-       neutral studio grey, tiles are white, ink is black. ("brand" is the ink too; it marks what you act on.) */
-    --sweep: #f4f4f4;
-    --tile: #ffffff;
-    --ink: #0a0a0a;
-    --brand: #0a0a0a;
-    --brand-2: #3a3a3a;
-    --greycard: #8e8e8e;
-    --line: #e3e3e3;
+    /* Deep teal. The floor is a pale tint of it, tiles are a shade off white, words are the darkest teal, and "brand"
+       marks what you act on. Every colour in the app comes from here. */
+    --sweep: #e4f1ed;
+    --tile: #fafdfc;
+    --ink: #0c3b3d;
+    --brand: #0e7673;
+    --brand-2: #0a5c5c;
+    --brand-bright: #2fb8b0;
+    --greycard: #7f9c9a;
+    --line: #c6dcd7;
 
-    /* Seamless paper backdrops, in the neutral greys photographers shoot on: grey can't tint a product, so its
-       colours stay true. Each catalog keeps one (see lib/paper.ts). */
-    --paper-chalk: #f0f0f0;
-    --paper-pearl: #eaeaea;
-    --paper-silver: #e4e4e4;
-    --paper-ash: #dedede;
-    --paper-smoke: #d8d8d8;
-    --paper-stone: #e7e7e7;
+    /* Seamless paper backdrops, each a pale tint: pale enough not to shift a product's colours. Each catalog keeps one
+       (see lib/paper.ts). */
+    --paper-chalk: #d9ebe6;
+    --paper-pearl: #d5e9ec;
+    --paper-silver: #dcebd8;
+    --paper-ash: #d2e6e0;
+    --paper-smoke: #cde3e4;
+    --paper-stone: #d7e9e4;
 
     --background: var(--sweep);
     --foreground: var(--ink);
@@ -123,29 +124,29 @@
     --card-foreground: var(--ink);
     --popover: var(--tile);
     --popover-foreground: var(--ink);
-    --primary: var(--ink);
-    --primary-foreground: #ffffff;
-    --secondary: #ececec;
+    --primary: var(--brand);
+    --primary-foreground: #f3fbfa;
+    --secondary: #d3e7e2;
     --secondary-foreground: var(--ink);
-    --muted: #ececec;
-    --muted-foreground: #666666;
-    --accent: #ececec;
+    --muted: #d3e7e2;
+    --muted-foreground: #466462;
+    --accent: #d3e7e2;
     --accent-foreground: var(--ink);
-    --destructive: #c4302b;
+    --destructive: #b4322c;
     --border: var(--line);
-    --input: #d6d6d6;
-    --ring: var(--ink);
-    --chart-1: #0a0a0a;
-    --chart-2: #3a3a3a;
-    --chart-3: #6b6b6b;
-    --chart-4: #9e9e9e;
-    --chart-5: #cfcfcf;
+    --input: #b9d1cd;
+    --ring: var(--brand);
+    --chart-1: #0c3b3d;
+    --chart-2: #0e7673;
+    --chart-3: #2fb8b0;
+    --chart-4: #7f9c9a;
+    --chart-5: #cfe1dd;
     --radius: 0.75rem;
     --sidebar: var(--tile);
     --sidebar-foreground: var(--ink);
-    --sidebar-primary: var(--ink);
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #ececec;
+    --sidebar-primary: var(--brand);
+    --sidebar-primary-foreground: #f3fbfa;
+    --sidebar-accent: #d3e7e2;
     --sidebar-accent-foreground: var(--ink);
     --sidebar-border: var(--line);
     --sidebar-ring: var(--ink);
@@ -251,8 +252,8 @@
   filter: brightness(1.05);
 }
 
-/* The signature moment: in a black-and-white app, a product photo arrives in black and white and develops into
-   colour as it comes into view, like a print in the tray (see hooks/use-develop.ts). */
+/* The signature moment: a product photo arrives in black and white and develops into colour as it comes into view,
+   like a print in the tray (see hooks/use-develop.ts). */
 .develop {
   filter: grayscale(var(--grey, 0)) contrast(var(--contrast, 1)) brightness(1.05);
   transition: filter 1.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -284,7 +285,7 @@
   .develop { transition: none; }
 }
 
-/* "Not enough detail": an 18% grey card framed with photographer's crop marks. */
+/* A product we can't picture yet: an 18% grey card framed with photographer's crop marks. */
 .grey-card {
   position: relative;
   background: color-mix(in srgb, var(--greycard) 18%, var(--tile));
@@ -343,12 +344,12 @@
 html[data-nav="forward"]::view-transition-old(root) { animation-name: page-out; }
 html[data-nav="forward"]::view-transition-new(root) {
   animation-name: page-in;
-  box-shadow: -24px 0 48px -24px rgb(0 0 0 / 0.25);
+  box-shadow: -24px 0 48px -24px rgb(8 52 52 / 0.3);
 }
 html[data-nav="back"]::view-transition-old(root) {
   animation-name: page-back-out;
   z-index: 1;
-  box-shadow: -24px 0 48px -24px rgb(0 0 0 / 0.25);
+  box-shadow: -24px 0 48px -24px rgb(8 52 52 / 0.3);
 }
 html[data-nav="back"]::view-transition-new(root) { animation-name: page-back-in; }
 ::view-transition-group(app-header) { z-index: 4; }
@@ -401,6 +402,141 @@ html[data-nav="back"]::view-transition-new(root) { animation-name: page-back-in;
   .shelf-item .shelf-parallax {
     animation: none;
   }
+}
+
+/* Aceternity's 3D pin on a catalog cover (components/ui/3d-pin.tsx): pointing at a cover tips it back, and a pin rises
+   from the middle of it with rings spreading on the floor. A phone has nothing to point with, so the cover in the middle
+   of the shelf leans back a little with its label showing, and the whole pin rises while a finger presses it. */
+.pin {
+  --pin-tilt: none;
+  --pin-show: 0;
+  --pin-stand: 1;
+  --pin-play: paused;
+  --pin-beam: 24%;
+  perspective: 1000px;
+}
+@media (hover: hover) {
+  .pin:hover {
+    --pin-tilt: rotateX(40deg) scale(0.8);
+    --pin-show: 1;
+    --pin-play: running;
+    --pin-beam: 40%;
+  }
+}
+:focus-visible .pin {
+  --pin-tilt: rotateX(40deg) scale(0.8);
+  --pin-show: 1;
+  --pin-play: running;
+  --pin-beam: 40%;
+}
+@media (hover: none) {
+  .pin[data-active] {
+    --pin-tilt: rotateX(10deg) scale(0.97);
+    --pin-show: 1;
+    --pin-stand: 0;
+  }
+  .pin:active {
+    --pin-tilt: rotateX(40deg) scale(0.8);
+    --pin-show: 1;
+    --pin-stand: 1;
+    --pin-play: running;
+    --pin-beam: 40%;
+  }
+}
+.pin-card {
+  transform: var(--pin-tilt);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pin-perspective {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: var(--pin-show);
+  transition: opacity 500ms ease;
+}
+.pin-label {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.375rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--primary-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px rgb(47 184 176 / 0.45), var(--shadow-md);
+}
+.pin-label::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 1.125rem;
+  right: 1.125rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--brand-bright), transparent);
+}
+.pin-beam {
+  position: absolute;
+  right: 50%;
+  bottom: 50%;
+  width: 1px;
+  height: var(--pin-beam);
+  translate: 0 14px;
+  opacity: var(--pin-stand);
+  background: linear-gradient(to bottom, transparent, var(--brand));
+  transition: height 500ms ease;
+}
+.pin-dot {
+  position: absolute;
+  right: 50%;
+  bottom: 50%;
+  width: 2px;
+  height: 2px;
+  translate: 0.5px 14px;
+  border-radius: 50%;
+  opacity: var(--pin-stand);
+  background: var(--brand-bright);
+}
+.pin-dot-glow {
+  width: 4px;
+  height: 4px;
+  translate: 1.5px 14px;
+  background: var(--brand);
+  filter: blur(3px);
+}
+.pin-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotateX(70deg);
+  opacity: var(--pin-stand);
+}
+.pin-ring {
+  position: absolute;
+  width: 11.25rem;
+  height: 11.25rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: rgb(14 118 115 / 0.16);
+  box-shadow: 0 8px 16px rgb(8 52 52 / 0.25);
+  opacity: 0;
+  animation: pin-ring 6s linear infinite;
+  animation-play-state: var(--pin-play);
+}
+@keyframes pin-ring {
+  0% { opacity: 0; scale: 0; }
+  33% { opacity: 1; scale: 1; }
+  66% { opacity: 0.5; scale: 1; }
+  100% { opacity: 0; scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-card, .pin-beam, .pin-perspective { transition: none; }
+  .pin { --pin-tilt: none !important; }
+  .pin-ring { animation: none; }
 }
 
 /* A catalog's words in an Indian script or Urdu (marked by textProps in lib/script.ts): vowel signs sit above and below

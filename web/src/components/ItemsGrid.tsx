@@ -49,8 +49,8 @@ export function ItemsGrid({ items, onChange, onRemove }: Props) {
                 <tr key={index} className="border-b last:border-b-0">
                   <td className="px-4">
                     <span
-                      title={detail ? 'Gets a photo' : 'Not enough detail for a photo'}
-                      className={`block size-2.5 rounded-full ${detail ? 'bg-ink' : 'bg-greycard/50'}`}
+                      title={detail ? 'Gets a photo' : 'We can’t picture this one yet'}
+                      className={`block size-2.5 rounded-full ${detail ? 'bg-brand' : 'bg-greycard/50'}`}
                     />
                   </td>
                   {COLUMNS.map((c) => (
@@ -80,7 +80,7 @@ export function ItemsGrid({ items, onChange, onRemove }: Props) {
           <span className="size-2.5 rounded-full bg-brand" /> Gets a photo
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="size-2.5 rounded-full bg-greycard/50" /> Not enough detail, left without a photo
+          <span className="size-2.5 rounded-full bg-greycard/50" /> We can’t picture this one yet, so it won’t get a photo
         </span>
         {items.length > limit && (
           <Button variant="link" className="h-auto p-0" onClick={() => setLimit(items.length)}>

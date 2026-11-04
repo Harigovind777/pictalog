@@ -184,7 +184,7 @@ export function ProductDetail({ product, currency, paper, startIndex, onClose, h
                   {onRegenerate && (
                     <Button variant="outline" onClick={() => onRegenerate(variant.id)}>
                       <RefreshCw />
-                      Make a new image
+                      Try another photo
                     </Button>
                   )}
                   {onUpload && (

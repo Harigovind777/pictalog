@@ -79,7 +79,7 @@ export function ImportCheck() {
           <div className="paper relative aspect-[3/1] overflow-hidden rounded-2xl border shadow-md">
             {helperOnline !== false && (
               <ImageGenerationLoader
-                colors={['#a3a3a3', '#0a0a0a']}
+                colors={['#7fb5b0', '#0e7673']}
                 text="Reading"
                 cellSize={4}
                 gap={2}
@@ -90,12 +90,12 @@ export function ImportCheck() {
             )}
           </div>
           <div className="grid gap-4">
-            <SectionLabel live={helperOnline !== false}>{helperOnline === false ? 'Waiting' : 'AI at work'}</SectionLabel>
+            <SectionLabel live={helperOnline !== false}>{helperOnline === false ? 'Waiting for your Mac' : 'Reading your list'}</SectionLabel>
             <h1 className="font-display text-4xl break-words sm:text-5xl">Reading {imp.filename}</h1>
             <p className="text-muted-foreground">
               {helperOnline === false
-                ? "The image helper on your Mac is off. It will read this file as soon as it's back, and this page updates by itself."
-                : 'The AI is picking out each product, price, size and colour. This page updates by itself.'}
+                ? "Your Mac is off or asleep. We'll read this file as soon as it's back, and this page updates by itself."
+                : 'Picking out each product, price, size and colour. This page updates by itself.'}
             </p>
           </div>
         </div>
@@ -151,7 +151,7 @@ export function ImportCheck() {
           </h1>
           <p className="text-muted-foreground">
             {rows.length} {rows.length === 1 ? 'row' : 'rows'} from {imp.filename}
-            {imp.method === 'ai' && ', read by AI. Please check names and prices.'}
+            {imp.method === 'ai' && '. Please check names and prices: a list can be misread.'}
           </p>
         </div>
 
@@ -191,7 +191,7 @@ export function ImportCheck() {
         </section>
       </Page>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-white/85 px-safe pb-safe shadow-[0_-8px_30px_-12px_rgb(15_23_42/0.15)] backdrop-blur-xl">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-tile/85 px-safe pb-safe shadow-[0_-8px_30px_-12px_rgb(8_52_52/0.2)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <p className="text-sm text-muted-foreground">
             {withPhoto} of {rows.length} will get a photo

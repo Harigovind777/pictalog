@@ -125,9 +125,9 @@ export function UploadDropzone({ catalogId }: { catalogId: number }) {
           <motion.span
             variants={{ rest: { x: 0, y: 0 }, lift: { x: 14, y: -14 } }}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-            className="relative grid size-32 place-items-center rounded-2xl bg-white shadow-[0_10px_50px_rgb(15_23_42/0.12)]"
+            className="relative grid size-32 place-items-center rounded-2xl bg-tile shadow-[0_10px_50px_rgb(8_52_52/0.16)]"
           >
-            <span className="grid size-12 place-items-center rounded-xl bg-brand-gradient text-white shadow-accent">
+            <span className="grid size-12 place-items-center rounded-xl bg-brand-gradient text-primary-foreground shadow-accent">
               <Upload className="size-5" />
             </span>
             <span className="absolute bottom-3 text-xs font-medium text-muted-foreground">
@@ -138,7 +138,7 @@ export function UploadDropzone({ catalogId }: { catalogId: number }) {
 
         <ul className="flex flex-wrap justify-center gap-1.5" aria-label="Files you can use">
           {FORMATS.map((f) => (
-            <li key={f} className="rounded-full border bg-white px-3 py-1 text-xs font-medium text-muted-foreground">
+            <li key={f} className="rounded-full border bg-tile px-3 py-1 text-xs font-medium text-muted-foreground">
               {f}
             </li>
           ))}
@@ -149,7 +149,7 @@ export function UploadDropzone({ catalogId }: { catalogId: number }) {
   )
 }
 
-/** Aceternity's tile grid, in the app's greys. */
+/** Aceternity's tile grid, in the app's tints. */
 function GridPattern() {
   const columns = 41
   const rows = 13
@@ -160,7 +160,7 @@ function GridPattern() {
           key={index}
           className={cn(
             'size-10 shrink-0 rounded-[2px] bg-sweep',
-            index % 2 === 1 && 'shadow-[0_0_1px_3px_rgb(255_255_255)_inset]',
+            index % 2 === 1 && 'shadow-[0_0_1px_3px_rgb(250_253_252)_inset]',
           )}
         />
       ))}
