@@ -13,7 +13,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 from pictalog.models import Catalog, Product, User, Variant
 from pictalog.pdf_text import draw, fit, register_fonts
-INK, MUTED, PLACEHOLDER = HexColor("#1c1c1e"), HexColor("#6e6e73"), HexColor("#eeeeef")
+INK, MUTED, PLACEHOLDER = HexColor("#0c3b3d"), HexColor("#466462"), HexColor("#e3eeeb")
 PAGE_W, PAGE_H = A4
 MARGIN, GUTTER = 15 * mm, 8 * mm
 COLS, ROWS = 2, 3

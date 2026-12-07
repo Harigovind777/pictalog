@@ -20,7 +20,7 @@ export function MappingRow({ headers, mapping, sample, disabled, onChange }: Pro
       {headers.map((header) => {
         const field = mapping[header] ?? null
         return (
-          <div key={header} className="grid w-52 shrink-0 content-start gap-3 rounded-2xl border bg-card p-4 shadow-sm">
+          <div key={header} className="grid w-52 shrink-0 content-start gap-3 rounded-[0.875rem] border bg-white p-4">
             <div className="grid gap-0.5">
               <p className="truncate font-semibold" title={header}>
                 {header}
@@ -34,7 +34,7 @@ export function MappingRow({ headers, mapping, sample, disabled, onChange }: Pro
               disabled={disabled}
               onValueChange={(value) => onChange(header, value === IGNORE ? null : (value as ItemField))}
             >
-              <SelectTrigger aria-label={`What the ${header} column is`} className="w-full bg-sweep">
+              <SelectTrigger aria-label={`What the ${header} column is`} className="w-full bg-white">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

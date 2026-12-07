@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button'
 import { ImageGenerationLoader } from '@/components/ui/image-generation-loader'
 import { StatefulButton } from '@/components/ui/stateful-button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { dyeFor } from '@/lib/dye'
 import { applyImport, getImport, setMapping } from '@/lib/api'
 import { hasEnoughDetail, removeItem, updateItem } from '@/lib/items'
 import type { ExtractedItem, ImportOut, ItemField } from '@/lib/types'
@@ -76,10 +77,10 @@ export function ImportCheck() {
     return (
       <Page>
         <div className="grid max-w-xl gap-6">
-          <div className="paper relative aspect-[3/1] overflow-hidden rounded-2xl border shadow-md">
+          <div className="relative aspect-[3/1] overflow-hidden rounded-[0.875rem] bg-dye">
             {helperOnline !== false && (
               <ImageGenerationLoader
-                colors={['#a3a3a3', '#0a0a0a']}
+                colors={['color-mix(in srgb, var(--on-dye) 35%, var(--dye))', 'var(--on-dye)']}
                 text="Reading"
                 cellSize={4}
                 gap={2}
@@ -90,12 +91,12 @@ export function ImportCheck() {
             )}
           </div>
           <div className="grid gap-4">
-            <SectionLabel live={helperOnline !== false}>{helperOnline === false ? 'Waiting' : 'AI at work'}</SectionLabel>
-            <h1 className="font-display text-4xl break-words sm:text-5xl">Reading {imp.filename}</h1>
+            <SectionLabel live={helperOnline !== false}>{helperOnline === false ? 'Waiting for your Mac' : 'Reading your list'}</SectionLabel>
+            <h1 className="font-display text-5xl break-words sm:text-6xl">Reading {imp.filename}</h1>
             <p className="text-muted-foreground">
               {helperOnline === false
-                ? "The image helper on your Mac is off. It will read this file as soon as it's back, and this page updates by itself."
-                : 'The AI is picking out each product, price, size and colour. This page updates by itself.'}
+                ? "Your Mac is off or asleep. We'll read this file as soon as it's back, and this page updates by itself."
+                : 'Picking out each product, price, size and colour. This page updates by itself.'}
             </p>
           </div>
         </div>
@@ -107,7 +108,7 @@ export function ImportCheck() {
     return (
       <Page>
         <div className="grid max-w-xl gap-4">
-          <h1 className="font-display text-4xl break-words sm:text-5xl">We couldn't read {imp.filename}</h1>
+          <h1 className="font-display text-5xl break-words sm:text-6xl">We couldn't read {imp.filename}</h1>
           <p className="text-muted-foreground">{imp.error}</p>
           <div className="flex gap-2">
             <UploadButton catalogId={catalogId} label="Try another file" />
@@ -123,7 +124,7 @@ export function ImportCheck() {
   if (imp.status === 'applied') {
     return (
       <Page>
-        <h1 className="font-display text-4xl sm:text-5xl">This file has already been added</h1>
+        <h1 className="font-display text-5xl sm:text-6xl">This file has already been added</h1>
         <Button asChild className="w-fit">
           <Link to={`/catalogs/${catalogId}`} viewTransition>Open catalog</Link>
         </Button>
@@ -140,18 +141,18 @@ export function ImportCheck() {
           <Link
             to={`/catalogs/${catalogId}`}
             viewTransition
-            className="-ml-1 inline-flex w-fit items-center gap-0.5 rounded-full py-1 pr-2 text-sm font-medium text-muted-foreground transition-colors outline-ring hover:text-foreground focus-visible:outline-2"
+            className="-ml-1 inline-flex w-fit items-center gap-0.5 rounded-md py-1 pr-2 text-[0.9375rem] font-medium text-muted-foreground transition-colors outline-ring hover:text-foreground focus-visible:outline-2"
           >
             <ChevronLeft className="size-4" />
             Back to catalog
           </Link>
           <SectionLabel>Step 2 of 2</SectionLabel>
-          <h1 className="font-display text-[2.75rem] sm:text-6xl">
+          <h1 className="font-display text-[3.25rem] sm:text-7xl">
             Check what we found
           </h1>
           <p className="text-muted-foreground">
             {rows.length} {rows.length === 1 ? 'row' : 'rows'} from {imp.filename}
-            {imp.method === 'ai' && ', read by AI. Please check names and prices.'}
+            {imp.method === 'ai' && '. Please check names and prices: a list can be misread.'}
           </p>
         </div>
 
@@ -191,7 +192,7 @@ export function ImportCheck() {
         </section>
       </Page>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-white/85 px-safe pb-safe shadow-[0_-8px_30px_-12px_rgb(15_23_42/0.15)] backdrop-blur-xl">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-white/95 px-safe pb-safe shadow-[0_-8px_30px_-16px_rgb(27_33_96/0.25)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <p className="text-sm text-muted-foreground">
             {withPhoto} of {rows.length} will get a photo
@@ -212,6 +213,13 @@ export function ImportCheck() {
   )
 }
 
+/** The import's screens carry their catalog's dye, so the reading card is the catalog's colour. */
 function Page({ children }: { children: React.ReactNode }) {
-  return <main className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:gap-10 sm:px-6 sm:py-14">{children}</main>
+  const dye = dyeFor(Number(useParams().id))
+  return (
+    <main data-dye={dye} className="mx-auto max-w-7xl px-2 py-4 sm:px-6 sm:py-8">
+      {/* A working screen: everything on one white sheet over the wall of catalogs. */}
+      <div className="grid gap-8 rounded-[1.25rem] bg-white px-3 py-6 shadow-sm sm:gap-10 sm:px-8 sm:py-10">{children}</div>
+    </main>
+  )
 }

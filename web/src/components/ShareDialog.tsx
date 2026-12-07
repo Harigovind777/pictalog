@@ -10,7 +10,7 @@ import { setShare } from '@/lib/api'
 import { shareLink } from '@/lib/links'
 import type { Catalog } from '@/lib/types'
 
-export function ShareDialog({ catalog }: { catalog: Catalog }) {
+export function ShareDialog({ catalog, variant = 'outline' }: { catalog: Catalog; variant?: React.ComponentProps<typeof Button>['variant'] }) {
   const queryClient = useQueryClient()
   const mutation = useMutation({
     mutationFn: (enabled: boolean) => setShare(catalog.id, enabled),
@@ -36,7 +36,7 @@ export function ShareDialog({ catalog }: { catalog: Catalog }) {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">
+        <Button variant={variant}>
           <Share2 />
           Share
         </Button>

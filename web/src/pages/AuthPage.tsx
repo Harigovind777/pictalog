@@ -1,18 +1,16 @@
-import { ArrowRight } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router'
 import { LanguageList } from '@/components/LanguageList'
-import { SectionLabel } from '@/components/SectionLabel'
 import { Wordmark } from '@/components/Wordmark'
-import { ThreeDMarquee } from '@/components/ui/3d-marquee'
 import { Button } from '@/components/ui/button'
-import { ContainerTextFlip } from '@/components/ui/container-text-flip'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useAuth } from '@/lib/auth'
 import { fadeInUp, stagger } from '@/lib/motion'
+import { DYES } from '@/lib/dye'
 import { GALLERY } from '@/lib/showcase'
+import { cn } from '@/lib/utils'
 
 export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const { user, login, signup } = useAuth()
@@ -43,37 +41,22 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const isSignup = mode === 'signup'
   return (
     <main className="grid min-h-svh lg:grid-cols-[1.1fr_0.9fr]">
-      {/* On phones the wall of products is a band across the top. */}
-      {/* Bleeds under the phone's side status area: it's background, not content. */}
-      <div
-        className="dot-pattern relative mr-[calc(env(safe-area-inset-right)*-1)] ml-[calc(env(safe-area-inset-left)*-1)] h-60 overflow-hidden bg-ink lg:hidden"
-        aria-hidden
-      >
-        <ProductWall />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-sweep to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/90 to-transparent" />
-        <Wordmark className="absolute top-[calc(env(safe-area-inset-top)+1.25rem)] left-[calc(env(safe-area-inset-left)+1.25rem)] text-2xl text-white" />
+      {/* On phones the wall of products is a band across the top. It's background, not content. */}
+      <div className="relative h-48 overflow-hidden lg:hidden" aria-hidden>
+        <ProductWall className="absolute -top-10 -left-6 w-[150%] grid-cols-6" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/70 to-transparent" />
       </div>
 
       <section className="flex flex-col gap-10 px-5 pb-8 sm:px-12 lg:py-12">
-        <Wordmark className="hidden text-2xl lg:inline-flex" />
+        <Wordmark className="text-[1.75rem]" />
         <motion.div variants={stagger} initial="hidden" animate="visible" className="mx-auto grid w-full max-w-md gap-8 lg:my-auto">
           <motion.div variants={fadeInUp} className="grid gap-5">
-            <SectionLabel live>AI product photos</SectionLabel>
             {isSignup ? (
-              <h1 className="font-display text-[2.6rem] leading-[1.12] sm:text-6xl">
-                Your{' '}
-                <span className="whitespace-nowrap">
-                  <ContainerTextFlip words={INPUTS} interval={2600} className="px-3" />,
-                </span>{' '}
-                photographed.
-              </h1>
+              <h1 className="font-display text-[3.5rem] sm:text-[5rem]">Your price list, photographed</h1>
             ) : (
-              <h1 className="font-display text-[2.75rem] sm:text-6xl">
-                Welcome back
-              </h1>
+              <h1 className="font-display text-[3.5rem] sm:text-[5rem]">Welcome back</h1>
             )}
-            <p className="text-lg leading-relaxed text-muted-foreground">
+            <p className="text-[1.0625rem] leading-relaxed text-muted-foreground">
               {isSignup
                 ? "Upload a spreadsheet, PDF or a photo of a printed list, in English or any of 15 of India's languages. Pictalog makes a studio photo of every product, in every size and colour, and turns them into a catalog you can share."
                 : 'Your catalogs are where you left them.'}
@@ -110,7 +93,6 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
             )}
             <Button type="submit" size="lg" className="mt-2 w-full" disabled={busy}>
               {busy ? (isSignup ? 'Creating account…' : 'Signing in…') : isSignup ? 'Create account' : 'Sign in'}
-              {!busy && <ArrowRight className="transition-transform duration-200 group-hover/button:translate-x-1" />}
             </Button>
           </motion.form>
           <motion.p variants={fadeInUp} className="text-sm text-muted-foreground">
@@ -120,9 +102,9 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
             </Link>
           </motion.p>
           <motion.section variants={fadeInUp} aria-labelledby="languages" className="grid gap-3 border-t pt-6">
-            <SectionLabel>
-              <span id="languages">Lists in your language</span>
-            </SectionLabel>
+            <h2 id="languages" className="font-semibold">
+              Lists in your language
+            </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
               Your product list can be in English or any of these languages of India. Names, sizes and colours stay
               in your language and script.
@@ -136,9 +118,9 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
         <p className="text-xs text-muted-foreground">Product photos are made by AI from your product details.</p>
       </section>
 
-      <aside className="dot-pattern relative hidden overflow-hidden bg-ink lg:block" aria-hidden>
-        <ProductWall />
-        <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/80 to-transparent px-10 pt-24 pb-10 text-white/70">
+      <aside className="relative hidden overflow-hidden lg:sticky lg:top-0 lg:block lg:h-svh" aria-hidden>
+        <ProductWall className="absolute inset-0 grid-cols-4 content-start p-3" />
+        <p className="absolute inset-x-3 bottom-3 rounded-[0.75rem] bg-white px-6 py-5 text-[1.0625rem] text-ink">
           Every photo here was made by Pictalog from one row of a price list.
         </p>
       </aside>
@@ -146,16 +128,19 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   )
 }
 
-const INPUTS = ['price list', 'spreadsheet', 'PDF', 'Word file']
-
-/** Aceternity's 3D marquee: a slowly drifting wall of real Pictalog photos, the only colour on a black wall. */
-function ProductWall() {
+/** Real Pictalog photos, each on a dyed tile: a wall of colour. The photos repeat, in other colours, to fill it. */
+function ProductWall({ className }: { className?: string }) {
+  const tiles = Array.from({ length: 30 }, (_, i) => {
+    const g = GALLERY[i % GALLERY.length]
+    return { src: g.src, dye: DYES[(i + Math.floor(i / GALLERY.length) * 3) % DYES.length] }
+  })
   return (
-    <>
-      <div className="absolute -top-32 -left-24 size-96 rounded-full bg-white/10 blur-[120px]" />
-      <div className="absolute -right-24 -bottom-32 size-96 rounded-full bg-white/8 blur-[120px]" />
-      {/* Pinned to the panel: the marquee's 3D stage is far bigger than the space it shows. */}
-      <ThreeDMarquee images={GALLERY} className="absolute inset-0 h-full rounded-none max-sm:h-full" />
-    </>
+    <div className={cn('grid gap-3', className)}>
+      {tiles.map((g, i) => (
+        <div key={i} data-dye={g.dye} className="grid aspect-square place-items-center rounded-[0.75rem] bg-dye p-[13%]">
+          <img src={g.src} alt="" className="aspect-square w-full rounded-[0.5rem] bg-studio object-cover" />
+        </div>
+      ))}
+    </div>
   )
 }

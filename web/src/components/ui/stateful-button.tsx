@@ -47,7 +47,7 @@ export const StatefulButton = ({ className, children, onClick, onDone, disabled,
       disabled={disabled || busy}
       aria-busy={busy}
       className={cn(
-        "flex h-12 min-w-[120px] items-center justify-center gap-2 rounded-full bg-ink px-6 font-medium text-white shadow-sm transition-[box-shadow,translate,background-color] duration-200 outline-none hover:-translate-y-0.5 hover:bg-[#262626] hover:shadow-accent-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60",
+        "flex h-12 min-w-[120px] items-center justify-center gap-2 rounded-full bg-brand px-6 font-medium text-primary-foreground shadow-sm transition-[box-shadow,translate,background-color] duration-200 outline-none hover:-translate-y-0.5 hover:bg-brand-2 hover:shadow-accent-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60",
         className,
       )}
       {...props}

@@ -29,7 +29,9 @@ point Pictalog at Homebrew's or the Ollama app's copy, which update themselves.
 This folder sits in iCloud-synced Documents. The Python environment, `web/node_modules` and the app's `data` (database,
 photos, uploads) live in `.venv.nosync`, `web/node_modules.nosync` and `data.nosync`, which iCloud doesn't sync; `.venv`,
 `web/node_modules` and `data` are links to them. On a fresh clone: `UV_PROJECT_ENVIRONMENT=.venv.nosync uv sync &&
-ln -s .venv.nosync .venv`, and the same pattern for the other two if the clone is inside iCloud.
+ln -s .venv.nosync .venv`, and the same pattern for the other two if the clone is inside iCloud. `npm install` and
+`npm ci` replace the `web/node_modules` link with a real folder; put it back afterwards with
+`cd web && rm -rf node_modules.nosync && mv node_modules node_modules.nosync && ln -s node_modules.nosync node_modules`.
 
 Try it with the files in `samples/` (rebuild them with `uv run python scripts/make_samples.py`).
 
@@ -84,13 +86,13 @@ node web/e2e/flow.mjs /tmp/shots samples/apparel.xlsx   # click through the real
 
 Design: `docs/superpowers/specs/2026-10-17-pictalog-design.md`. Notes from testing the AI models: `spike/NOTES.md`.
 
-The look is black and white, with colour kept for the product photos alone: photos sit on grey studio paper and
-develop from black-and-white into colour as they come into view (tokens in `web/src/index.css`). The app speaks in
-Mona Sans; a catalog's own words (catalog and product names) are set in Bodoni Moda, like a printed lookbook.
-Catalogs sit on a shelf of magazine-style covers; screens slide like a phone app and a cover grows into its catalog's
-page (browser view transitions, `web/src/lib/page-transitions.ts`); each product's sizes and colours are photos you
-swipe through (`VariantSlider`). Each screen's data loads before it slides in, and touching a cover starts loading
-its catalog. Animated pieces come
-from [Aceternity UI](https://ui.aceternity.com/components), added with `npx shadcn@latest add @aceternity/<name>` into
-`web/src/components/ui/` and adapted there (each notes its changes). The apps open with a short intro
+Each catalog is dyed one of India's natural dye colours (indigo, rani pink, turmeric, peacock, madder, henna, marigold,
+catechu; `web/src/lib/dye.ts`, tokens in `web/src/index.css`): its cover on the home screen, its masthead and the buttons
+on it. Pages are white with indigo-ink text, and product photos are made on a neutral studio grey and shown exactly as
+made, so white products stand out and colours stay true. Everything is set in Anek (Ek Type), one family for English and
+nine of India's scripts, with catalog names condensed and heavy. Behind the pages, a 4 x 4 wall of square catalogs keeps
+shuffling, each square flipping over to show another catalog (`CatalogShuffle`); product cards sit over it as white cards. Screens slide like a phone app and a cover grows into
+its catalog's masthead (browser view transitions, `web/src/lib/page-transitions.ts`); each product's sizes and colours
+are photos you swipe through (`VariantSlider`). Design notes: `docs/superpowers/specs/2026-12-03-dyed-redesign.md`.
+The apps open with a short intro
 (`web/public/intro/`, switched on by `VITE_INTRO=on` in `web/.env.ios`; add `?intro` to any web address to preview it).

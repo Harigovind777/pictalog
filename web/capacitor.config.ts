@@ -5,8 +5,8 @@ const config: CapacitorConfig = {
   appId: 'com.pictalog.app',
   appName: 'Pictalog',
   webDir: 'dist',
-  // Black behind the web view, matching the launch screen and the intro, so nothing white shows while it loads.
-  backgroundColor: '#000000',
+  // Deep teal behind the web view, matching the launch screen and the intro, so nothing white shows while it loads.
+  backgroundColor: '#a8164c',
   ios: {
     // The pages pad themselves for the notch and home bar (pt-safe / pb-safe), so the web view fills the screen.
     contentInset: 'never',

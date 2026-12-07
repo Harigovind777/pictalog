@@ -45,7 +45,7 @@ async function errorMessage(res: Response): Promise<string> {
   } catch {
     // not JSON
   }
-  return res.status >= 500 ? 'Something went wrong on the server. Please try again.' : res.statusText
+  return res.status >= 500 ? 'That didn\'t go through. Please try again.' : res.statusText
 }
 
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {

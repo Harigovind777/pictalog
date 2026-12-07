@@ -36,9 +36,9 @@ def test_build_prompt_truncates_description():
 
 def test_studio_wording():
     assert STUDIO == (
-        "Single product, centered, isolated on a seamless plain white background, soft even studio lighting, "
-        "sharp focus, high detail, true-to-life colours, photorealistic e-commerce photo, "
-        "no added text, letters, numbers or watermark."
+        "Single product, centered, standing on a seamless light neutral grey paper backdrop that curves into the floor, "
+        "a soft natural shadow beneath it, soft even studio lighting, sharp focus, high detail, true-to-life colours, "
+        "photorealistic e-commerce photo, no added text, letters, numbers or watermark."
     )
 
 
