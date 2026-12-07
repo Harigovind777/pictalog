@@ -4,10 +4,11 @@ import re
 from pictalog.models import Product, Variant
 from pictalog.parsing.headings import normalise
 
+# Grey, not white: a white or pale product on white disappears, and grey keeps every colour true.
 STUDIO = (
-    "Single product, centered, isolated on a seamless plain white background, soft even studio lighting, "
-    "sharp focus, high detail, true-to-life colours, photorealistic e-commerce photo, "
-    "no added text, letters, numbers or watermark."
+    "Single product, centered, standing on a seamless light neutral grey paper backdrop that curves into the floor, "
+    "a soft natural shadow beneath it, soft even studio lighting, sharp focus, high detail, true-to-life colours, "
+    "photorealistic e-commerce photo, no added text, letters, numbers or watermark."
 )
 
 

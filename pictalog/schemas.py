@@ -55,7 +55,7 @@ class CatalogUpdate(BaseModel):
 
 class CoverOut(BaseModel):
     url: str
-    generated: bool  # an AI studio photo on white, which the app places on the catalog's backdrop
+    generated: bool  # an AI studio photo (on grey), rather than one the owner uploaded or linked
 
 
 class CatalogSummary(BaseModel):
