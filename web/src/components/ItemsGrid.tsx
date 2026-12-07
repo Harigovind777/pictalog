@@ -29,7 +29,7 @@ export function ItemsGrid({ items, onChange, onRemove }: Props) {
   const shown = items.slice(0, limit)
   return (
     <div className="grid gap-3">
-      <div className="overflow-x-auto rounded-2xl border bg-card shadow-md">
+      <div className="overflow-x-auto rounded-[0.875rem] border bg-white">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b text-left text-muted-foreground">
@@ -50,7 +50,7 @@ export function ItemsGrid({ items, onChange, onRemove }: Props) {
                   <td className="px-4">
                     <span
                       title={detail ? 'Gets a photo' : 'We can’t picture this one yet'}
-                      className={`block size-2.5 rounded-full ${detail ? 'bg-brand' : 'bg-greycard/50'}`}
+                      className={`block size-2.5 rounded-full ${detail ? 'bg-dye' : 'bg-greycard/40'}`}
                     />
                   </td>
                   {COLUMNS.map((c) => (
@@ -60,7 +60,7 @@ export function ItemsGrid({ items, onChange, onRemove }: Props) {
                         value={item[c.field] ?? ''}
                         onChange={(e) => onChange(index, c.field, e.target.value)}
                         aria-label={`${c.label}, row ${index + 1}`}
-                        className={`h-9 w-full rounded-lg bg-transparent px-2 outline-ring hover:bg-sweep focus:bg-sweep focus-visible:outline-2 ${c.field === 'name' ? 'font-catalog text-[0.9375rem]' : ''}`}
+                        className={`h-9 w-full rounded-lg bg-transparent px-2 outline-ring hover:bg-muted focus:bg-muted focus-visible:outline-2 ${c.field === 'name' ? 'font-catalog text-[0.9375rem]' : ''}`}
                       />
                     </td>
                   ))}
@@ -77,10 +77,10 @@ export function ItemsGrid({ items, onChange, onRemove }: Props) {
       </div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
         <span className="inline-flex items-center gap-2">
-          <span className="size-2.5 rounded-full bg-brand" /> Gets a photo
+          <span className="size-2.5 rounded-full bg-dye" /> Gets a photo
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="size-2.5 rounded-full bg-greycard/50" /> We can’t picture this one yet, so it won’t get a photo
+          <span className="size-2.5 rounded-full bg-greycard/40" /> We can’t picture this one yet, so it won’t get a photo
         </span>
         {items.length > limit && (
           <Button variant="link" className="h-auto p-0" onClick={() => setLimit(items.length)}>

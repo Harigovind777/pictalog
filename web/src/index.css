@@ -1,49 +1,37 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/mona-sans/standard.css";
-@import "@fontsource-variable/bodoni-moda/opsz.css";
-/* India's scripts, in Noto. Each face only downloads when a page shows its letters. */
-@import "@fontsource-variable/noto-sans-devanagari";
-@import "@fontsource-variable/noto-sans-bengali";
-@import "@fontsource-variable/noto-sans-gurmukhi";
-@import "@fontsource-variable/noto-sans-gujarati";
-@import "@fontsource-variable/noto-sans-oriya";
-@import "@fontsource-variable/noto-sans-tamil";
-@import "@fontsource-variable/noto-sans-telugu";
-@import "@fontsource-variable/noto-sans-kannada";
-@import "@fontsource-variable/noto-sans-malayalam";
+/* Anek (Ek Type, Mumbai): one family for English and nine of India's scripts, with a width axis for the condensed
+   catalog names. Each script's file only downloads when a page shows its letters. Urdu, Santali and Manipuri, which
+   Anek doesn't draw, use Noto. */
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/anek-devanagari/wdth.css";
+@import "@fontsource-variable/anek-bangla/wdth.css";
+@import "@fontsource-variable/anek-gurmukhi/wdth.css";
+@import "@fontsource-variable/anek-gujarati/wdth.css";
+@import "@fontsource-variable/anek-odia/wdth.css";
+@import "@fontsource-variable/anek-tamil/wdth.css";
+@import "@fontsource-variable/anek-telugu/wdth.css";
+@import "@fontsource-variable/anek-kannada/wdth.css";
+@import "@fontsource-variable/anek-malayalam/wdth.css";
 @import "@fontsource-variable/noto-sans-ol-chiki";
 @import "@fontsource-variable/noto-sans-meetei-mayek";
 @import "@fontsource-variable/noto-naskh-arabic";
-@import "@fontsource-variable/noto-serif-devanagari";
-@import "@fontsource-variable/noto-serif-bengali";
-@import "@fontsource-variable/noto-serif-gurmukhi";
-@import "@fontsource-variable/noto-serif-gujarati";
-@import "@fontsource-variable/noto-serif-oriya";
-@import "@fontsource-variable/noto-serif-tamil";
-@import "@fontsource-variable/noto-serif-telugu";
-@import "@fontsource-variable/noto-serif-kannada";
-@import "@fontsource-variable/noto-serif-malayalam";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Mona Sans Variable',
-        'Noto Sans Devanagari Variable', 'Noto Sans Bengali Variable', 'Noto Sans Gurmukhi Variable',
-        'Noto Sans Gujarati Variable', 'Noto Sans Oriya Variable', 'Noto Sans Tamil Variable', 'Noto Sans Telugu Variable',
-        'Noto Sans Kannada Variable', 'Noto Sans Malayalam Variable', 'Noto Naskh Arabic Variable',
-        'Noto Sans Ol Chiki Variable', 'Noto Sans Meetei Mayek Variable', ui-sans-serif, system-ui, sans-serif;
-    /* Catalog content (catalog and product names, prices on the product page) is set like a printed lookbook.
-       Mona Sans stays the voice of the app around it. Characters Bodoni lacks, like ₹, fall back to Mona Sans;
-       India's scripts fall back to Noto Serif (Naskh for Urdu; Noto Sans for Santali and Manipuri, which have no serif). */
-    --font-serif: 'Bodoni Moda Variable', 'Mona Sans Variable',
-        'Noto Serif Devanagari Variable', 'Noto Serif Bengali Variable', 'Noto Serif Gurmukhi Variable',
-        'Noto Serif Gujarati Variable', 'Noto Serif Oriya Variable', 'Noto Serif Tamil Variable',
-        'Noto Serif Telugu Variable', 'Noto Serif Kannada Variable', 'Noto Serif Malayalam Variable',
-        'Noto Naskh Arabic Variable', 'Noto Sans Ol Chiki Variable', 'Noto Sans Meetei Mayek Variable', ui-serif,
-        Georgia, serif;
+    --font-sans: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Anek Bangla Variable', 'Anek Gurmukhi Variable',
+        'Anek Gujarati Variable', 'Anek Odia Variable', 'Anek Tamil Variable', 'Anek Telugu Variable',
+        'Anek Kannada Variable', 'Anek Malayalam Variable', 'Noto Naskh Arabic Variable', 'Noto Sans Ol Chiki Variable',
+        'Noto Sans Meetei Mayek Variable', ui-sans-serif, system-ui, sans-serif;
+    /* A catalog's own words use the same family as the app: Anek draws every script the same way. */
+    --font-serif: var(--font-sans);
+    --color-studio: var(--studio);
+    --color-dye: var(--dye);
+    --color-on-dye: var(--on-dye);
+    --color-haldi: var(--haldi);
     --color-ink: var(--ink);
     --color-sweep: var(--sweep);
     --color-tile: var(--tile);
@@ -89,34 +77,30 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
-    --shadow-sm: 0 1px 2px rgb(8 52 52 / 0.07);
-    --shadow-md: 0 4px 10px -2px rgb(8 52 52 / 0.1);
-    --shadow-lg: 0 12px 24px -8px rgb(8 52 52 / 0.16);
-    --shadow-xl: 0 24px 48px -16px rgb(8 52 52 / 0.28);
-    --shadow-accent: 0 6px 16px -6px rgb(8 52 52 / 0.5);
-    --shadow-accent-lg: 0 12px 28px -10px rgb(8 52 52 / 0.6);
+    --shadow-sm: 0 1px 2px rgb(27 33 96 / 0.06);
+    --shadow-md: 0 4px 12px -4px rgb(27 33 96 / 0.14);
+    --shadow-lg: 0 14px 30px -12px rgb(27 33 96 / 0.22);
+    --shadow-xl: 0 28px 60px -24px rgb(27 33 96 / 0.35);
+    --shadow-accent: 0 6px 16px -8px rgb(200 33 93 / 0.55);
+    --shadow-accent-lg: 0 12px 28px -12px rgb(200 33 93 / 0.6);
 }
 
 :root {
-    /* Deep teal. The floor is a pale tint of it, tiles are a shade off white, words are the darkest teal, and "brand"
-       marks what you act on. Every colour in the app comes from here. */
-    --sweep: #e4f1ed;
-    --tile: #fafdfc;
-    --ink: #0c3b3d;
-    --brand: #0e7673;
-    --brand-2: #0a5c5c;
-    --brand-bright: #2fb8b0;
-    --greycard: #7f9c9a;
-    --line: #c6dcd7;
+    /* A white page and indigo ink, like the blue ink of Indian bills and rate cards. Colour comes from each catalog's
+       dye (below) and from Pictalog's own rani pink; product photos sit on a true, neutral studio grey. */
+    --sweep: #ffffff;
+    --tile: #ffffff;
+    --ink: #1b2160;
+    --brand: #c8215d;
+    --brand-2: #a8164c;
+    --haldi: #f2b705;
+    --greycard: #8b8eac;
+    --line: #e3e3eb;
+    --studio: #e2e2e5;
 
-    /* Seamless paper backdrops, each a pale tint: pale enough not to shift a product's colours. Each catalog keeps one
-       (see lib/paper.ts). */
-    --paper-chalk: #d9ebe6;
-    --paper-pearl: #d5e9ec;
-    --paper-silver: #dcebd8;
-    --paper-ash: #d2e6e0;
-    --paper-smoke: #cde3e4;
-    --paper-stone: #d7e9e4;
+    /* Outside a catalog, the dye is Pictalog's own. */
+    --dye: var(--brand);
+    --on-dye: #ffffff;
 
     --background: var(--sweep);
     --foreground: var(--ink);
@@ -125,28 +109,28 @@
     --popover: var(--tile);
     --popover-foreground: var(--ink);
     --primary: var(--brand);
-    --primary-foreground: #f3fbfa;
-    --secondary: #d3e7e2;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f1f6;
     --secondary-foreground: var(--ink);
-    --muted: #d3e7e2;
-    --muted-foreground: #466462;
-    --accent: #d3e7e2;
+    --muted: #f1f1f6;
+    --muted-foreground: #585d86;
+    --accent: #f1f1f6;
     --accent-foreground: var(--ink);
-    --destructive: #b4322c;
+    --destructive: #b3261e;
     --border: var(--line);
-    --input: #b9d1cd;
+    --input: #d3d4e1;
     --ring: var(--brand);
-    --chart-1: #0c3b3d;
-    --chart-2: #0e7673;
-    --chart-3: #2fb8b0;
-    --chart-4: #7f9c9a;
-    --chart-5: #cfe1dd;
-    --radius: 0.75rem;
+    --chart-1: #1b2160;
+    --chart-2: #c8215d;
+    --chart-3: #f2b705;
+    --chart-4: #8b8eac;
+    --chart-5: #e3e3eb;
+    --radius: 0.625rem;
     --sidebar: var(--tile);
     --sidebar-foreground: var(--ink);
     --sidebar-primary: var(--brand);
-    --sidebar-primary-foreground: #f3fbfa;
-    --sidebar-accent: #d3e7e2;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f1f1f6;
     --sidebar-accent-foreground: var(--ink);
     --sidebar-border: var(--line);
     --sidebar-ring: var(--ink);
@@ -178,42 +162,37 @@
   }
 }
 
-/* Headlines are set wide and heavy, like the type on a catalog cover; body text stays at normal width. */
+/* Headlines: Anek condensed and heavy, like the lettering on a shop's signboard. */
 @utility font-display {
   font-family: var(--font-heading);
-  font-stretch: 125%;
-  font-weight: 780;
-  letter-spacing: -0.04em;
-  line-height: 0.98;
+  font-stretch: 75%;
+  font-weight: 760;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
 }
-/* A catalog's own words: catalog names, product names, the big price. Bodoni's optical sizes give hairline
-   contrast at headline size and sturdier strokes when small. */
+/* A catalog's own words: product names and prices. Normal width, semibold. */
 @utility font-catalog {
   font-family: var(--font-serif);
-  font-optical-sizing: auto;
-  font-weight: 500;
-  letter-spacing: -0.012em;
+  font-stretch: 100%;
+  font-weight: 600;
+  letter-spacing: -0.006em;
   font-variant-numeric: lining-nums;
 }
-/* A catalog's name drawn with Bodoni's display cut at every size, so the name on a shelf cover and the headline of
-   its page are the same shape and one can fly into the other. */
+/* A catalog's name on its cover and masthead: the same condensed cut at every size, so one can grow into the other. */
 @utility font-masthead {
-  font-variation-settings: "opsz" 96;
+  font-stretch: 75%;
+  font-weight: 780;
+  letter-spacing: -0.012em;
+  line-height: 0.88;
 }
 @utility font-wide {
   font-stretch: 112%;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
 }
 
-/* Solid black with a breath of graphite: buttons and badges. */
+/* Pictalog's rani pink, flat: buttons and badges. */
 @utility bg-brand-gradient {
-  background-image: linear-gradient(135deg, var(--brand), var(--brand-2));
-}
-
-/* Dot texture for the dark inverted sections: felt more than seen. */
-@utility dot-pattern {
-  background-image: radial-gradient(circle, rgb(255 255 255 / 0.07) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-color: var(--brand);
 }
 
 /* Room for the iPhone notch and home bar when the app runs full screen. */
@@ -228,39 +207,163 @@
   padding-right: env(safe-area-inset-right);
 }
 
-/* A seamless paper backdrop: flat on the wall, lit from above, a touch darker where it curves into the floor. */
-.paper {
-  --paper-base: var(--paper-stone);
-  --paper: color-mix(in oklab, var(--paper-base), white var(--paper-white, 0%));
-  background:
-    radial-gradient(90% 70% at 50% 18%, color-mix(in oklab, var(--paper), white 50%), transparent 70%),
-    linear-gradient(to bottom, var(--paper) 55%, color-mix(in oklab, var(--paper), var(--ink) 8%));
-}
-.paper[data-paper="chalk"] { --paper-base: var(--paper-chalk); }
-.paper[data-paper="pearl"] { --paper-base: var(--paper-pearl); }
-.paper[data-paper="silver"] { --paper-base: var(--paper-silver); }
-.paper[data-paper="ash"] { --paper-base: var(--paper-ash); }
-.paper[data-paper="smoke"] { --paper-base: var(--paper-smoke); }
-.paper[data-paper="stone"] { --paper-base: var(--paper-stone); }
-/* In the product grid the paper is lighter, so products read bright and clean. */
-.paper-pale { --paper-white: 45%; }
+/* Each catalog is dyed one of India's natural dye colours (lib/dye.ts): its cover, its masthead and the buttons on
+   them. Turmeric and marigold are light, so they carry ink; the others carry white. */
+[data-dye="indigo"] { --dye: #2b3a8c; --on-dye: #ffffff; }
+[data-dye="rani"] { --dye: #c8215d; --on-dye: #ffffff; }
+[data-dye="madder"] { --dye: #a9302b; --on-dye: #ffffff; }
+[data-dye="turmeric"] { --dye: #f0b323; --on-dye: #1b2160; }
+[data-dye="henna"] { --dye: #5e7a2e; --on-dye: #ffffff; }
+[data-dye="marigold"] { --dye: #e8731c; --on-dye: #1b2160; }
+[data-dye="peacock"] { --dye: #0f6e7e; --on-dye: #ffffff; }
+[data-dye="catechu"] { --dye: #6e3b2a; --on-dye: #ffffff; }
 
-/* An AI studio photo (product on white) placed on the paper: the white drops out and the product sits on the
-   backdrop. The small brightening first turns the photo's near-white edges fully white so no square shows. */
-.on-paper {
-  mix-blend-mode: multiply;
-  filter: brightness(1.05);
+/* The 4 x 4 wall of catalogs behind the pages (components/CatalogShuffle.tsx): it fills the screen edge to edge, so
+   each catalog takes the screen's shape (wide on a computer, tall on a phone), and its squares flip over like cards to
+   show other catalogs. Rows flip sideways, columns over the top. No veil: pages put their words on white cards. */
+.catalog-shuffle-wall {
+  gap: 1.1vmin;
+  padding: 1.1vmin;
+  /* Out of focus, so the catalogs read as colour and movement behind the page. */
+  filter: blur(1.5px) saturate(1.1);
+}
+/* The tile is the size container its sides measure themselves against (a container's own sizes resolve against the
+   container above it). */
+.catalog-shuffle-tile {
+  min-width: 0;
+  min-height: 0;
+  perspective: 1100px;
+  container-type: size;
+}
+.catalog-shuffle-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+/* Each side is a size container, so its photos can be as large as its shape allows: one large square photo with two
+   half-size ones stacked beside it, sized by whichever runs out first, the height or the width. */
+.catalog-shuffle-side {
+  --pad: 7cqmin;
+  --gap: 3cqmin;
+  --bars: 24cqmin;
+  --room-h: calc(100cqh - 2 * var(--pad) - var(--bars) - var(--gap));
+  --room-w: calc(100cqw - 2 * var(--pad));
+  --big: min(var(--room-h), calc((var(--room-w) - 1.5 * var(--gap)) / 1.5));
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: var(--bars) 1fr;
+  gap: var(--gap);
+  padding: var(--pad);
+  border-radius: 6cqmin;
+  backface-visibility: hidden;
+  container-type: size;
+  box-shadow: 0 12px 30px -18px rgb(27 33 96 / 0.45);
+}
+/* The catalog's name, condensed and heavy like a cover, and a line saying what's in it. */
+.catalog-shuffle-words {
+  display: grid;
+  align-content: start;
+  gap: 1.5cqmin;
+  min-width: 0;
+}
+.catalog-shuffle-words > p {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.catalog-shuffle-words > p:first-child {
+  font-size: clamp(11px, 14cqmin, 40px);
+}
+.catalog-shuffle-words > p:last-child {
+  font-size: clamp(10px, 6.5cqmin, 18px);
+  font-weight: 500;
+  opacity: 0.9;
+}
+/* Too narrow for a second line (a phone's squares): the name alone. */
+@container (max-width: 130px) {
+  .catalog-shuffle-words > p:last-child { display: none; }
+}
+.catalog-shuffle-photos {
+  display: grid;
+  align-self: end;
+  grid-template-columns: var(--big) calc((var(--big) - var(--gap)) / 2);
+  grid-template-rows: repeat(2, calc((var(--big) - var(--gap)) / 2));
+  gap: var(--gap);
+}
+.catalog-shuffle-photos > span {
+  border-radius: 2.5cqmin;
+}
+.catalog-shuffle-photos > span:first-child {
+  grid-row: span 2;
+}
+/* A tall catalog (a phone's screen shape): the large photo across the full width, the two small ones side by side
+   below it. */
+@container (max-aspect-ratio: 4/5) {
+  .catalog-shuffle-photos {
+    --w: calc(100cqw - 2 * var(--pad));
+    --half: calc((var(--w) - var(--gap)) / 2);
+    grid-template-columns: repeat(2, var(--half));
+    grid-template-rows: min(var(--w), calc(100cqh - 2 * var(--pad) - var(--bars) - 2 * var(--gap) - var(--half))) var(--half);
+  }
+  .catalog-shuffle-photos > span:first-child {
+    grid-row: auto;
+    grid-column: span 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-shuffle-card { transition: none; }
 }
 
-/* The signature moment: a product photo arrives in black and white and develops into colour as it comes into view,
-   like a print in the tray (see hooks/use-develop.ts). */
-.develop {
-  filter: grayscale(var(--grey, 0)) contrast(var(--contrast, 1)) brightness(1.05);
-  transition: filter 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+/* Glass for the cards that only hold words (page headings, messages, the search bar): the wall of catalogs shows
+   through, blurred, under a soft light that is brighter at the top left; a hairline rim catches the light at two
+   corners, like the edge of a glass pane; and a faint highlight runs along the top edge. */
+@utility frost {
+  /* Grey words a shade darker than on white, so they hold up over the colour behind the glass. */
+  --muted-foreground: #3c4170;
+  position: relative;
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.34) 55%, rgb(255 255 255 / 0.42));
+  backdrop-filter: blur(26px) saturate(1.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    0 18px 40px -22px rgb(27 33 96 / 0.45);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.95),
+      rgb(255 255 255 / 0.25) 30%,
+      rgb(255 255 255 / 0.08) 55%,
+      rgb(255 255 255 / 0.7)
+    );
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+  }
 }
-.develop[data-developed="false"] {
-  --grey: 1;
-  --contrast: 1.08;
+/* The top bar: the same glass, square-edged and lighter, with a hairline along its bottom edge. */
+@utility frost-bar {
+  background-color: rgb(255 255 255 / 0.5);
+  backdrop-filter: blur(26px) saturate(1.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.6);
+}
+/* The header's slot takes no room until a page puts something in it. */
+#header-slot:empty {
+  display: none;
+}
+/* Where the browser can't blur what's behind, the card is plain white so the words stay readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .frost, .frost-bar { background: #ffffff; }
 }
 
 /* A "live" dot: the helper is on, an image is being made. */
@@ -272,23 +375,14 @@
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
-/* The hero graphic's slow-turning dashed ring. */
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
-}
-.spin-slow {
-  animation: spin-slow 60s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .pulse-dot, .spin-slow { animation: none; }
-  .develop { transition: none; }
+  .pulse-dot { animation: none; }
 }
 
-/* A product we can't picture yet: an 18% grey card framed with photographer's crop marks. */
+/* A product we can't picture yet: the studio grey, framed with photographer's crop marks. */
 .grey-card {
   position: relative;
-  background: color-mix(in srgb, var(--greycard) 18%, var(--tile));
+  background: color-mix(in srgb, var(--studio) 60%, white);
 }
 .grey-card::before,
 .grey-card::after {
@@ -317,8 +411,8 @@
 }
 
 /* Moving between screens slides like a phone app: deeper screens push in from the right, going back slides them
-   away (direction set in lib/page-transitions.ts). The top bar stays put, and a catalog's cover grows from the shelf
-   into its page. */
+   away (direction set in lib/page-transitions.ts). The top bar stays put, and a catalog's cover grows from the wall
+   of covers into its page. */
 @keyframes page-in {
   from { translate: 100% 0; }
 }
@@ -344,22 +438,20 @@
 html[data-nav="forward"]::view-transition-old(root) { animation-name: page-out; }
 html[data-nav="forward"]::view-transition-new(root) {
   animation-name: page-in;
-  box-shadow: -24px 0 48px -24px rgb(8 52 52 / 0.3);
+  box-shadow: -24px 0 48px -24px rgb(27 33 96 / 0.22);
 }
 html[data-nav="back"]::view-transition-old(root) {
   animation-name: page-back-out;
   z-index: 1;
-  box-shadow: -24px 0 48px -24px rgb(8 52 52 / 0.3);
+  box-shadow: -24px 0 48px -24px rgb(27 33 96 / 0.22);
 }
 html[data-nav="back"]::view-transition-new(root) { animation-name: page-back-in; }
 ::view-transition-group(app-header) { z-index: 4; }
-/* The cover changes shape between the shelf (tall) and the catalog's page (wide). Both pictures are pinned to the
-   floor of the paper, where the products stand at the same place in each, so only the backdrop above them grows or
-   shrinks; the frame clips whatever sticks out. */
+/* A catalog's dyed cover grows into its page's masthead and back. The two are the same colour, so only the frame
+   moves; the photos and words cross-fade inside it, pinned to the bottom. */
 ::view-transition-group(catalog-cover) {
   z-index: 2;
   overflow: clip;
-  border-radius: 1.5rem;
 }
 ::view-transition-old(catalog-cover),
 ::view-transition-new(catalog-cover) {
@@ -367,176 +459,12 @@ html[data-nav="back"]::view-transition-new(root) { animation-name: page-back-in;
 }
 ::view-transition-group(catalog-title) { z-index: 3; }
 
-/* The shelf of catalogs: the cover in the middle is in focus, its neighbours step back, and the products move a
-   little faster than the paper behind them, like objects standing in front of a backdrop. Runs on the scroll
-   position itself (no script), where the browser supports it. */
-@keyframes shelf-focus {
-  0%, 100% { scale: 0.9; opacity: 0.45; }
-  24%, 80% { scale: 1; opacity: 1; }
-}
-@keyframes shelf-parallax {
-  from { translate: 9% 0; }
-  to { translate: -9% 0; }
-}
-@supports (animation-timeline: view()) {
-  .shelf-item {
-    view-timeline: --shelf inline;
-  }
-  .shelf-item > * {
-    animation: shelf-focus linear both;
-    animation-timeline: --shelf;
-  }
-  .shelf-item .shelf-parallax {
-    animation: shelf-parallax linear both;
-    animation-timeline: --shelf;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
   }
-  .shelf-item > *,
-  .shelf-item .shelf-parallax {
-    animation: none;
-  }
-}
-
-/* Aceternity's 3D pin on a catalog cover (components/ui/3d-pin.tsx): pointing at a cover tips it back, and a pin rises
-   from the middle of it with rings spreading on the floor. A phone has nothing to point with, so the cover in the middle
-   of the shelf leans back a little with its label showing, and the whole pin rises while a finger presses it. */
-.pin {
-  --pin-tilt: none;
-  --pin-show: 0;
-  --pin-stand: 1;
-  --pin-play: paused;
-  --pin-beam: 24%;
-  perspective: 1000px;
-}
-@media (hover: hover) {
-  .pin:hover {
-    --pin-tilt: rotateX(40deg) scale(0.8);
-    --pin-show: 1;
-    --pin-play: running;
-    --pin-beam: 40%;
-  }
-}
-:focus-visible .pin {
-  --pin-tilt: rotateX(40deg) scale(0.8);
-  --pin-show: 1;
-  --pin-play: running;
-  --pin-beam: 40%;
-}
-@media (hover: none) {
-  .pin[data-active] {
-    --pin-tilt: rotateX(10deg) scale(0.97);
-    --pin-show: 1;
-    --pin-stand: 0;
-  }
-  .pin:active {
-    --pin-tilt: rotateX(40deg) scale(0.8);
-    --pin-show: 1;
-    --pin-stand: 1;
-    --pin-play: running;
-    --pin-beam: 40%;
-  }
-}
-.pin-card {
-  transform: var(--pin-tilt);
-  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.pin-perspective {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  opacity: var(--pin-show);
-  transition: opacity 500ms ease;
-}
-.pin-label {
-  position: absolute;
-  top: 4%;
-  left: 50%;
-  translate: -50% 0;
-  padding: 0.375rem 1rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--primary-foreground);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-  box-shadow: 0 0 0 1px rgb(47 184 176 / 0.45), var(--shadow-md);
-}
-.pin-label::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 1.125rem;
-  right: 1.125rem;
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--brand-bright), transparent);
-}
-.pin-beam {
-  position: absolute;
-  right: 50%;
-  bottom: 50%;
-  width: 1px;
-  height: var(--pin-beam);
-  translate: 0 14px;
-  opacity: var(--pin-stand);
-  background: linear-gradient(to bottom, transparent, var(--brand));
-  transition: height 500ms ease;
-}
-.pin-dot {
-  position: absolute;
-  right: 50%;
-  bottom: 50%;
-  width: 2px;
-  height: 2px;
-  translate: 0.5px 14px;
-  border-radius: 50%;
-  opacity: var(--pin-stand);
-  background: var(--brand-bright);
-}
-.pin-dot-glow {
-  width: 4px;
-  height: 4px;
-  translate: 1.5px 14px;
-  background: var(--brand);
-  filter: blur(3px);
-}
-.pin-rings {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: rotateX(70deg);
-  opacity: var(--pin-stand);
-}
-.pin-ring {
-  position: absolute;
-  width: 11.25rem;
-  height: 11.25rem;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: rgb(14 118 115 / 0.16);
-  box-shadow: 0 8px 16px rgb(8 52 52 / 0.25);
-  opacity: 0;
-  animation: pin-ring 6s linear infinite;
-  animation-play-state: var(--pin-play);
-}
-@keyframes pin-ring {
-  0% { opacity: 0; scale: 0; }
-  33% { opacity: 1; scale: 1; }
-  66% { opacity: 0.5; scale: 1; }
-  100% { opacity: 0; scale: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pin-card, .pin-beam, .pin-perspective { transition: none; }
-  .pin { --pin-tilt: none !important; }
-  .pin-ring { animation: none; }
 }
 
 /* A catalog's words in an Indian script or Urdu (marked by textProps in lib/script.ts): vowel signs sit above and below
@@ -545,6 +473,6 @@ html[data-nav="back"]::view-transition-new(root) { animation-name: page-back-in;
 [data-script] {
   letter-spacing: 0;
 }
-[data-script].font-catalog, [data-script].font-display {
+[data-script].font-catalog, [data-script].font-display, [data-script].font-masthead {
   line-height: 1.3;
 }

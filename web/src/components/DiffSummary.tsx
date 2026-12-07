@@ -3,7 +3,7 @@ import type { DiffSummary as Diff } from '@/lib/types'
 function Group({ count, label, names, tone }: { count: number; label: string; names: string[]; tone: string }) {
   if (count === 0) return null
   return (
-    <details className="group rounded-2xl border bg-card px-5 py-4 shadow-sm">
+    <details className="group rounded-[0.875rem] border bg-white px-5 py-4">
       <summary className="flex cursor-pointer list-none items-baseline gap-2 outline-ring focus-visible:outline-2">
         <span className={`font-display text-3xl ${tone}`}>{count}</span>
         <span>{label}</span>

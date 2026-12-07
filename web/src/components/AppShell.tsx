@@ -8,34 +8,18 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { assetUrl, uploadLogo } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
+import { cn } from '@/lib/utils'
 import { easeOut } from '@/lib/motion'
 import { HelperStatus } from './HelperStatus'
+import { CatalogShuffle } from './CatalogShuffle'
 import { Wordmark } from './Wordmark'
-
-// The top bar lifts off into a floating glass pill once the page scrolls (Aceternity's resizable navbar).
-const FLOATING = {
-  maxWidth: '52rem',
-  y: 8,
-  paddingLeft: 16,
-  paddingRight: 16,
-  backgroundColor: 'rgba(250, 253, 252, 0.82)',
-  boxShadow: '0 0 0 1px rgb(8 52 52 / 0.07), 0 1px 1px rgb(8 52 52 / 0.05), 0 16px 48px -12px rgb(8 52 52 / 0.22)',
-}
-const DOCKED = {
-  maxWidth: '80rem',
-  y: 0,
-  paddingLeft: 8,
-  paddingRight: 8,
-  backgroundColor: 'rgba(250, 253, 252, 0)',
-  boxShadow: '0 0 0 0px rgb(8 52 52 / 0), 0 0 0 0 rgb(8 52 52 / 0), 0 0 0 0 rgb(8 52 52 / 0)',
-}
 
 export function AppShell() {
   const { user, loading, logout, setUser } = useAuth()
   const logoInput = useRef<HTMLInputElement>(null)
   const { scrollY } = useScroll()
-  const [floating, setFloating] = useState(false)
-  useMotionValueEvent(scrollY, 'change', (y) => setFloating(y > 40))
+  const [scrolled, setScrolled] = useState(false)
+  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 8))
   const navigating = useNavigation().state === 'loading'
 
   if (loading) return <div className="min-h-svh" />
@@ -54,6 +38,7 @@ export function AppShell() {
   const logo = assetUrl(user.logo_url)
   return (
     <div className="min-h-svh">
+      <CatalogShuffle />
       {/* Each screen's data is fetched before it slides in. If that takes a moment, a hairline fills across the top. */}
       <AnimatePresence>
         {navigating && (
@@ -66,26 +51,29 @@ export function AppShell() {
           />
         )}
       </AnimatePresence>
-      {/* Stays still while screens slide underneath it. */}
-      <header className="sticky top-0 z-30 px-2 pt-safe [view-transition-name:app-header] sm:px-4">
-        <motion.div
-          initial={false}
-          animate={floating ? FLOATING : DOCKED}
-          transition={{ type: 'spring', stiffness: 200, damping: 40 }}
-          className="mx-auto flex h-16 items-center gap-3 rounded-2xl backdrop-blur-xl"
-        >
-          <Link to="/" className="rounded-sm focus-visible:outline-2 focus-visible:outline-ring">
-            <Wordmark className="text-2xl" />
+      {/* A glass bar in its own row, so it never covers a page's title; the wall of catalogs shows through it, blurred.
+          A hairline shows once the page scrolls. It stays still while screens slide underneath it. */}
+      <header
+        className={cn(
+          'frost-bar sticky top-0 z-30 border-b px-safe pt-safe transition-colors duration-200 [view-transition-name:app-header]',
+          scrolled ? 'border-line' : 'border-transparent',
+        )}
+      >
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center gap-3 px-4 sm:px-6">
+          <Link to="/" className="-ml-1 rounded-md px-1 focus-visible:outline-2 focus-visible:outline-ring">
+            <Wordmark className="text-[1.75rem]" />
           </Link>
           <div className="ml-auto flex items-center gap-2">
+            {/* A page can put its own title and main action here, just before the Mac's status (the home screen does). */}
+            <div id="header-slot" className="mr-2 lg:mr-3" />
             <HelperStatus />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="gap-2.5 pr-3 pl-1">
+                <Button variant="ghost" className="gap-2.5 pr-3 pl-1 text-ink">
                   {logo ? (
-                    <img src={logo} alt="" className="size-8 rounded-full bg-tile object-contain ring-1 ring-line" />
+                    <img src={logo} alt="" className="size-8 rounded-full bg-white object-contain ring-1 ring-line" />
                   ) : (
-                    <span className="grid size-8 place-items-center rounded-full bg-brand-gradient font-heading text-sm text-white shadow-accent">
+                    <span className="grid size-8 place-items-center rounded-full bg-ink text-[0.9375rem] font-bold text-white">
                       {user.company_name.slice(0, 1).toUpperCase()}
                     </span>
                   )}
@@ -115,7 +103,7 @@ export function AppShell() {
               }}
             />
           </div>
-        </motion.div>
+        </div>
       </header>
       <Outlet />
       {/* New screens open at the top; going back returns to where you were. */}

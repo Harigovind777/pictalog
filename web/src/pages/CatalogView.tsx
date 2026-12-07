@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { CatalogBrowser } from '@/components/CatalogBrowser'
-import { CatalogCover } from '@/components/CatalogCover'
 import { useHelperOnline } from '@/components/HelperStatus'
 import { ShareDialog } from '@/components/ShareDialog'
 import { UploadButton, UploadDropzone } from '@/components/UploadButton'
@@ -23,7 +22,7 @@ import { assetUrl, deleteCatalog, pdfUrl, regenerate, updateCatalog, uploadVaria
 import { coversOf, imageProgress, isWorking } from '@/lib/catalog'
 import { easeOut } from '@/lib/motion'
 import { shelfMemory } from '@/lib/page-transitions'
-import { paperFor } from '@/lib/paper'
+import { DyeContext, dyeFor } from '@/lib/dye'
 import { downloadWithAuth } from '@/lib/links'
 import { catalogQuery } from '@/lib/queries'
 import { textProps } from '@/lib/script'
@@ -70,15 +69,20 @@ export function CatalogView() {
     },
   })
 
-  if (error) return <p className="mx-auto max-w-7xl px-4 py-12 text-destructive sm:px-6">{error.message}</p>
+  if (error) {
+    return (
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <p className="frost rounded-[1.25rem] p-5 text-destructive">{error.message}</p>
+      </div>
+    )
+  }
   if (!catalog) {
     return (
-      <main className="mx-auto grid max-w-7xl gap-8 px-4 pt-12 pb-10 sm:px-6 sm:pt-16">
-        <Skeleton className="aspect-[4/3] w-full rounded-[1.5rem] md:hidden" />
-        <Skeleton className="h-14 w-72 rounded-2xl" />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
+      <main className="grid gap-8 pb-10">
+        <div data-dye={dyeFor(id)} className="h-72 bg-dye sm:h-80" />
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-3 px-4 sm:grid-cols-4 sm:gap-5 sm:px-6">
           {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} className="aspect-square rounded-[1.25rem]" />
+            <Skeleton key={i} className="aspect-square rounded-[0.625rem]" />
           ))}
         </div>
       </main>
@@ -88,7 +92,7 @@ export function CatalogView() {
   const variantCount = catalog.products.reduce((n, p) => n + p.variants.length, 0)
   const progress = imageProgress(catalog.counts)
   const making = progress.done < progress.total && isWorking(catalog.counts)
-  const paper = paperFor(catalog.id)
+  const dye = dyeFor(catalog.id)
 
   async function downloadPdf() {
     try {
@@ -104,89 +108,104 @@ export function CatalogView() {
       : 'Making your photos'
     : null
 
+  const counts =
+    catalog.products.length === 0
+      ? 'No products yet'
+      : `${catalog.products.length} ${catalog.products.length === 1 ? 'product' : 'products'}` +
+        (variantCount > catalog.products.length ? ` in ${variantCount} sizes and colours` : '') +
+        (catalog.share_enabled ? '. Anyone with the link can view it.' : '')
+
   return (
-    <main className="mx-auto grid max-w-7xl gap-8 px-4 pt-3 pb-12 sm:gap-12 sm:px-6 sm:pt-6 sm:pb-16">
-      <header className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] md:items-end md:gap-x-14">
-        <Link
-          to="/"
-          viewTransition
-          className="-ml-1 inline-flex w-fit items-center gap-0.5 rounded-full py-1 pr-2 text-sm font-medium text-muted-foreground transition-colors outline-ring hover:text-foreground focus-visible:outline-2 md:col-span-2"
-        >
-          <ChevronLeft className="size-4" />
-          All catalogs
-        </Link>
-        {catalog.products.length > 0 && (
-          <CatalogCover
-            covers={covers}
-            paper={paper}
-            morph
-            eager
-            emptyText="The cover fills in as photos are made"
-            className="rounded-[1.5rem] shadow-[0_30px_60px_-30px_rgb(8_52_52/0.45)] md:order-2"
-          />
-        )}
-        <div className="grid content-end gap-5 md:order-1 md:pb-1">
-          <div className="grid gap-3">
-            <h1 {...textProps(catalog.name)} className="w-fit font-catalog font-masthead text-[3.25rem] leading-[0.95] tracking-[-0.025em] break-words [view-transition-name:catalog-title] sm:text-[5rem] lg:text-[6.5rem]">
-              {catalog.name}
-            </h1>
-            <p className="text-muted-foreground">
-              {catalog.products.length === 0
-                ? 'No products yet'
-                : `${catalog.products.length} ${catalog.products.length === 1 ? 'product' : 'products'}` +
-                  (variantCount > catalog.products.length ? ` in ${variantCount} sizes and colours` : '')}
-              {catalog.share_enabled && '. Anyone with the link can view it.'}
-            </p>
+    <main className="grid gap-7 pb-12 sm:gap-10 sm:pb-16">
+      {/* The catalog's dyed masthead. The cover it was opened from grows into it. */}
+      <header data-dye={dye} className="bg-dye text-on-dye" style={{ viewTransitionName: 'catalog-cover' }}>
+        <div className="mx-auto grid max-w-7xl gap-x-12 gap-y-6 px-4 pt-4 pb-7 sm:px-6 sm:pt-5 sm:pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end">
+          <Link
+            to="/"
+            viewTransition
+            className="-ml-1 inline-flex w-fit items-center gap-0.5 rounded-md py-1 pr-2 text-[0.9375rem] font-medium text-on-dye/90 transition-colors outline-on-dye hover:text-on-dye focus-visible:outline-2 lg:col-span-2"
+          >
+            <ChevronLeft className="size-4" />
+            All catalogs
+          </Link>
+
+          <div className="grid content-end gap-6">
+            <div className="grid gap-3">
+              <h1
+                {...textProps(catalog.name)}
+                className="w-fit max-w-full font-masthead text-[3.75rem] break-words [view-transition-name:catalog-title] sm:text-[6rem] lg:text-[7.5rem]"
+              >
+                {catalog.name}
+              </h1>
+              <p className="text-[1.0625rem] text-on-dye/90">{counts}</p>
+            </div>
+
+            {status && (
+              <div className="grid max-w-md gap-2" role="status">
+                <div className="flex justify-between gap-4 text-[0.9375rem]">
+                  <span className="inline-flex items-center gap-2 font-semibold">
+                    <span
+                      className={helperOnline === false ? 'size-2 rounded-full bg-on-dye/40' : 'pulse-dot size-2 rounded-full bg-haldi ring-2 ring-on-dye/60'}
+                      aria-hidden
+                    />
+                    {status}
+                  </span>
+                  <span className="text-on-dye/90 tabular-nums">
+                    {progress.done} of {progress.total}
+                  </span>
+                </div>
+                <div className="h-1 overflow-hidden rounded-full bg-on-dye/20">
+                  <motion.div
+                    initial={false}
+                    animate={{ scaleX: progress.done / progress.total }}
+                    transition={{ duration: 0.8, ease: easeOut }}
+                    className="h-full origin-left rounded-full bg-on-dye"
+                  />
+                </div>
+              </div>
+            )}
+
+            {catalog.products.length > 0 && (
+              <div className="flex flex-wrap gap-2 max-sm:[&>button]:px-3">
+                <UploadButton catalogId={id} label="Upload new file" shortLabel="Upload" variant="dye" />
+                <ShareDialog catalog={catalog} variant="dye-outline" />
+                <Button variant="dye-outline" onClick={downloadPdf}>
+                  <Download />
+                  PDF
+                </Button>
+                <CatalogMenu onEdit={() => setEditing(true)} onDelete={() => setConfirmDelete(true)} />
+              </div>
+            )}
           </div>
 
-          {status && (
-            <div className="grid max-w-md gap-2" role="status">
-              <div className="flex justify-between gap-4 text-sm">
-                <span className="inline-flex items-center gap-2 font-medium">
-                  <span className={helperOnline === false ? 'size-1.5 rounded-full bg-greycard' : 'pulse-dot size-1.5 rounded-full bg-brand'} aria-hidden />
-                  {status}
+          {covers.length > 0 && (
+            // A few of its products, as they'll look in the grid below.
+            <div className="grid grid-cols-3 gap-2 max-lg:max-w-md sm:gap-3" aria-hidden>
+              {covers.slice(0, 3).map((c) => (
+                <span key={c.url} className={c.generated ? 'aspect-square overflow-hidden rounded-[0.5rem] bg-studio' : 'aspect-square overflow-hidden rounded-[0.5rem] bg-white'}>
+                  <img src={c.url} alt="" decoding="async" className={c.generated ? 'size-full object-cover' : 'size-full object-contain p-[6%]'} />
                 </span>
-                <span className="text-muted-foreground tabular-nums">
-                  {progress.done} of {progress.total}
-                </span>
-              </div>
-              <div className="h-0.5 overflow-hidden rounded-full bg-ink/10">
-                <motion.div
-                  initial={false}
-                  animate={{ scaleX: progress.done / progress.total }}
-                  transition={{ duration: 0.8, ease: easeOut }}
-                  className="h-full origin-left bg-brand"
-                />
-              </div>
-            </div>
-          )}
-
-          {catalog.products.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 max-sm:[&>button]:px-3 sm:gap-2">
-              <UploadButton catalogId={id} label="Upload new file" shortLabel="Upload" />
-              <ShareDialog catalog={catalog} />
-              <Button variant="outline" onClick={downloadPdf}>
-                <Download />
-                PDF
-              </Button>
-              <CatalogMenu onEdit={() => setEditing(true)} onDelete={() => setConfirmDelete(true)} />
+              ))}
             </div>
           )}
         </div>
       </header>
 
-      {catalog.products.length === 0 ? (
-        <UploadDropzone catalogId={id} />
-      ) : (
-        <CatalogBrowser
-          products={catalog.products}
-          currency={catalog.currency}
-          paper={paper}
-          helperOnline={helperOnline}
-          onRegenerate={(variantId) => regen.mutate(variantId)}
-          onUpload={(variantId, file) => photo.mutate({ variantId, file })}
-        />
-      )}
+      <div data-dye={dye} className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+        {catalog.products.length === 0 ? (
+          <UploadDropzone catalogId={id} />
+        ) : (
+          <DyeContext value={dye}>
+            <CatalogBrowser
+              products={catalog.products}
+              currency={catalog.currency}
+              helperOnline={helperOnline}
+              onRegenerate={(variantId) => regen.mutate(variantId)}
+              onUpload={(variantId, file) => photo.mutate({ variantId, file })}
+            />
+          </DyeContext>
+        )}
+      </div>
 
       <EditCatalogDialog catalog={catalog} open={editing} onOpenChange={setEditing} />
       <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
@@ -213,7 +232,7 @@ function CatalogMenu({ onEdit, onDelete }: { onEdit: () => void; onDelete: () =>
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" aria-label="More catalog options">
+        <Button variant="dye-outline" size="icon" aria-label="More catalog options">
           <MoreHorizontal />
         </Button>
       </DropdownMenuTrigger>

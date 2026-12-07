@@ -17,8 +17,8 @@
   intro.innerHTML =
     '<div class="intro-scene"><div class="intro-frame"></div>' +
     '<div class="intro-word">P<span class="intro-i">ı<span class="intro-lens"></span></span>ctalog</div></div>' +
-    '<svg class="intro-iris" style="display:none"><path fill="#06292b" fill-rule="evenodd"/>' +
-    '<g stroke="#1f6b6a" stroke-width="1.5" stroke-linecap="round"></g></svg>' +
+    '<svg class="intro-iris" style="display:none"><path fill="#a8164c" fill-rule="evenodd"/>' +
+    '<g stroke="#e0507f" stroke-width="1.5" stroke-linecap="round"></g></svg>' +
     '<div class="intro-flash"></div>'
   html.classList.add('intro-play')
   document.body.insertBefore(intro, document.body.firstChild)

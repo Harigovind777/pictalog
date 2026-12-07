@@ -4,14 +4,14 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all duration-200 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-[0.9375rem] font-semibold whitespace-nowrap transition-all duration-200 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-brand text-primary-foreground shadow-sm hover:-translate-y-0.5 hover:bg-brand-2 hover:shadow-accent-lg",
+          "bg-brand text-primary-foreground hover:bg-brand-2",
         outline:
-          "border-border bg-tile text-foreground hover:border-brand/30 hover:shadow-md aria-expanded:border-brand/30",
+          "border-input bg-white text-foreground hover:border-ink/35 hover:bg-muted aria-expanded:border-ink/35",
         secondary:
           "bg-muted text-secondary-foreground hover:bg-line aria-expanded:bg-line",
         ghost:
@@ -19,8 +19,12 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:ring-destructive/40",
         link: "text-brand underline-offset-4 hover:underline",
-        /** On the dark inverted sections. */
-        inverse: "bg-tile text-ink shadow-sm hover:-translate-y-0.5 hover:shadow-xl",
+        /** On a coloured slab: white, with the ink colour. */
+        inverse: "bg-white text-ink hover:bg-white/90",
+        /** On a catalog's dyed masthead: the main action, in the colour the dye carries. */
+        dye: "bg-on-dye text-dye hover:bg-on-dye/90",
+        /** On a catalog's dyed masthead: the other actions. */
+        "dye-outline": "border-on-dye/45 text-on-dye hover:border-on-dye/80 hover:bg-on-dye/10 aria-expanded:bg-on-dye/10",
       },
       size: {
         default: "h-11 gap-2 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",

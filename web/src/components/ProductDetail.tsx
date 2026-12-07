@@ -1,13 +1,13 @@
 import { ImagePlus, RefreshCw, X } from 'lucide-react'
 import { motion, useDragControls } from 'motion/react'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useContext, useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Button } from '@/components/ui/button'
 import { Lens } from '@/components/ui/lens'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { usePhotoPicker } from '@/hooks/use-photo-picker'
 import { priceLabel, variantLabel } from '@/lib/catalog'
-import type { Paper } from '@/lib/paper'
+import { DyeContext } from '@/lib/dye'
 import { textProps } from '@/lib/script'
 import type { Product } from '@/lib/types'
 import { ImageSlot } from './ImageSlot'
@@ -17,7 +17,6 @@ import { VariantSlider } from './VariantSlider'
 type Props = ProductActions & {
   product: Product
   currency: string
-  paper: Paper
   startIndex: number
   onClose: () => void
 }
@@ -28,7 +27,7 @@ const sheet = { type: 'spring', bounce: 0, duration: 0.5 } as const
  * A product's page. On a phone it's a sheet that slides up and can be dragged back down; on a wider screen it opens
  * in the middle. Every size and colour is a photo you can swipe to.
  */
-export function ProductDetail({ product, currency, paper, startIndex, onClose, helperOnline, readOnly, onRegenerate, onUpload }: Props) {
+export function ProductDetail({ product, currency, startIndex, onClose, helperOnline, readOnly, onRegenerate, onUpload }: Props) {
   const [index, setIndex] = useState(startIndex)
   const variant = product.variants[Math.min(index, product.variants.length - 1)]
   const titleId = useId()
@@ -38,6 +37,7 @@ export function ProductDetail({ product, currency, paper, startIndex, onClose, h
   const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)')
   const drag = useDragControls()
   const count = product.variants.length
+  const dye = useContext(DyeContext)
 
   // Behave like a dialog: Escape closes, the arrow keys move between photos, focus moves in and returns, and the
   // page behind doesn't scroll.
@@ -79,10 +79,10 @@ export function ProductDetail({ product, currency, paper, startIndex, onClose, h
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3 }}
-        className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px]"
+        className="fixed inset-0 z-50 bg-ink/45"
         onClick={onClose}
       />
-      <div className="pointer-events-none fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6">
+      <div data-dye={dye} className="pointer-events-none fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6">
         <motion.div
           role="dialog"
           aria-modal="true"
@@ -99,7 +99,7 @@ export function ProductDetail({ product, currency, paper, startIndex, onClose, h
           onDragEnd={(_, info) => {
             if (info.offset.y > 120 || info.velocity.y > 600) onClose()
           }}
-          className="pointer-events-auto relative flex max-h-[94svh] w-full flex-col overflow-hidden rounded-t-[1.75rem] bg-card shadow-xl md:max-h-[90svh] md:max-w-5xl md:rounded-[1.75rem]"
+          className="pointer-events-auto relative flex max-h-[94svh] w-full flex-col overflow-hidden rounded-t-[1.25rem] bg-white shadow-xl md:max-h-[90svh] md:max-w-5xl md:rounded-[1.25rem]"
         >
           {/* Grab here to pull the sheet down. */}
           <div
@@ -120,20 +120,18 @@ export function ProductDetail({ product, currency, paper, startIndex, onClose, h
                 label={`Photos of ${name}`}
                 eager
                 size="lg"
-                className="rounded-[1.25rem]"
+                className="rounded-[0.625rem]"
                 renderSlide={(i) => {
                   const v = product.variants[i]
                   const slot = (
                     <ImageSlot
                       variant={v}
                       alt={`${name}, ${variantLabel(v)}`}
-                      paper={paper}
                       helperOnline={helperOnline}
                       readOnly={readOnly}
                       onGenerate={onRegenerate && (() => onRegenerate(v.id))}
                       onUpload={onUpload && photo.pick}
                       full
-                      className="rounded-[1.25rem]"
                     />
                   )
                   // Hover to look closer, with a mouse.
@@ -154,10 +152,10 @@ export function ProductDetail({ product, currency, paper, startIndex, onClose, h
               className="grid content-start gap-6 px-6 pt-5 pb-10 md:py-12 md:pr-12 md:pl-6"
             >
               <div className="grid gap-3">
-                <h2 id={titleId} {...textProps(name)} className="font-catalog text-[2rem] leading-[1.05] sm:text-[2.6rem]">
+                <h2 id={titleId} {...textProps(name)} className="font-display font-masthead text-[2.5rem] sm:text-[3.25rem]">
                   {name}
                 </h2>
-                {price && <p className="font-catalog text-2xl">{price}</p>}
+                {price && <p className="font-catalog text-2xl font-bold tabular-nums">{price}</p>}
               </div>
 
               <VariantChips product={product} index={index} onSelect={setIndex} />
@@ -205,7 +203,7 @@ export function ProductDetail({ product, currency, paper, startIndex, onClose, h
             variant="secondary"
             aria-label="Close"
             onClick={onClose}
-            className="absolute top-8 right-5 z-40 bg-tile/85 backdrop-blur hover:bg-tile md:top-5"
+            className="absolute top-8 right-5 z-40 bg-white/90 text-ink shadow-sm hover:bg-white md:top-5"
           >
             <X />
           </Button>

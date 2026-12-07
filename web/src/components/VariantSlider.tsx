@@ -107,19 +107,19 @@ export function VariantSlider({ count, index, onIndexChange, renderSlide, onSlid
         aria-hidden
       >
         {count <= 10 ? (
-          <div className="flex items-center gap-1 rounded-full bg-tile/70 px-1.5 py-1 backdrop-blur-sm">
+          <div className="flex items-center gap-1 rounded-full bg-white/85 px-1.5 py-1">
             {Array.from({ length: count }, (_, i) => (
               <span
                 key={i}
                 className={cn(
                   'h-[3px] rounded-full transition-[width,background-color] duration-300 ease-out',
-                  i === index ? 'w-4 bg-brand' : 'w-1.5 bg-ink/25',
+                  i === index ? 'w-4 bg-ink' : 'w-1.5 bg-ink/25',
                 )}
               />
             ))}
           </div>
         ) : (
-          <span className="rounded-full bg-tile/80 px-2 py-0.5 text-xs font-medium tabular-nums backdrop-blur-sm">
+          <span className="rounded-full bg-white/85 px-2 py-0.5 text-xs font-medium tabular-nums">
             {index + 1} / {count}
           </span>
         )}
@@ -137,7 +137,7 @@ export function VariantSlider({ count, index, onIndexChange, renderSlide, onSlid
             aria-label={name}
             onClick={() => onIndexChange(index + step)}
             className={cn(
-              'absolute top-1/2 z-30 grid -translate-y-1/2 place-items-center rounded-full bg-tile/90 text-ink shadow-md backdrop-blur transition-[opacity,scale] duration-200 outline-ring hover:scale-105 focus-visible:opacity-100 focus-visible:outline-2 pointer-coarse:hidden',
+              'absolute top-1/2 z-30 grid -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-md transition-[opacity,scale] duration-200 outline-ring hover:scale-105 focus-visible:opacity-100 focus-visible:outline-2 pointer-coarse:hidden',
               size === 'sm' ? 'size-8 opacity-0 group-hover/slider:opacity-100' : 'size-10 opacity-70 hover:opacity-100',
               side,
             )}
