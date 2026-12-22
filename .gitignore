@@ -11,3 +11,4 @@ data
 spike/out/
 node_modules
 web/dist/
+web/release/

@@ -1,0 +1,25 @@
+appId: com.pictalog.app
+productName: Pictalog
+npmRebuild: false
+directories:
+  output: release
+  buildResources: electron/resources
+files:
+  - dist/**/*
+  - electron/main.mjs
+  - electron/preload.cjs
+  - package.json
+  - "!node_modules/**/*"
+mac:
+  category: public.app-category.business
+  icon: electron/resources/icon.png
+  target:
+    - dmg
+    - zip
+win:
+  icon: electron/resources/icon.png
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

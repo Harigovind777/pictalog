@@ -1,15 +1,19 @@
 import type { CapacitorConfig } from '@capacitor/cli'
 
-// The iPhone/iPad app: the built web app (dist/) inside a native shell. Build it with `npm run ios`.
+// The mobile apps: the built web app (dist/) inside native iOS and Android shells (`npm run ios` / `npm run android`).
 const config: CapacitorConfig = {
   appId: 'com.pictalog.app',
   appName: 'Pictalog',
   webDir: 'dist',
-  // Deep teal behind the web view, matching the launch screen and the intro, so nothing white shows while it loads.
+  // Rani pink behind the web view, matching the launch screen and the intro, so nothing white shows while it loads.
   backgroundColor: '#a8164c',
   ios: {
     // The pages pad themselves for the notch and home bar (pt-safe / pb-safe), so the web view fills the screen.
     contentInset: 'never',
+  },
+  android: {
+    // Allows local development against http://10.0.2.2:8000 on the Android emulator.
+    allowMixedContent: true,
   },
 }
 

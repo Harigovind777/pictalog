@@ -6,7 +6,7 @@ shareable catalog with a realistic photo for every product and every size or col
 - **Server** (`pictalog/`): accounts, uploads, reading tidy files, catalogs, share links, PDF export, and a job queue.
 - **Image helper** (`pictalog_helper/`): runs on a Mac with Ollama. It takes jobs from the server, makes product photos
   with a local image model (FLUX.2 Klein by default), and reads messy documents and scans with local AI.
-- **App** (`web/`): React app used in the browser, and later wrapped for desktop, Android and iOS.
+- **App** (`web/`): React app used in the browser and wrapped for desktop (Electron), Android and iOS (Capacitor).
 
 While it's free, images are only made while the Mac with the helper is on. Uploads wait in a queue otherwise.
 
@@ -67,6 +67,29 @@ open web/ios/App/App.xcodeproj  # in Xcode, pick the iPhone simulator and press 
 The app reaches the server at `http://localhost:8000`, which on the simulator is this Mac (`web/.env.ios`). A real
 iPhone needs the server's network or hosted address there instead. Use the iOS 27.0 simulators (iPhone 17 and others);
 the iOS 27.1 runtime on this Mac only runs the iPhone Duo.
+
+## Run it as an Android app (Capacitor)
+
+The Android app (`web/android/`, made with Capacitor) wraps the same UI. With `./scripts/dev.sh` running:
+
+```bash
+npm --prefix web run android    # build the app and copy it into the Android project
+cd web/android && JAVA_HOME=/opt/homebrew/opt/openjdk@21 ANDROID_HOME=~/Library/Android/sdk ./gradlew assembleDebug
+```
+
+Start the `Pictalog_Pixel` emulator (`~/Library/Android/sdk/emulator/emulator -avd Pictalog_Pixel`) and install
+`web/android/app/build/outputs/apk/debug/app-debug.apk` with `adb install -r`. On the emulator, `web/.env.android`
+points to `http://10.0.2.2:8000` (this Mac).
+
+## Run it as a desktop app (Electron — macOS & Windows)
+
+The desktop shell (`web/electron/`) wraps the built UI over a custom `app://pictalog` protocol using `web/.env.electron`:
+
+```bash
+npm --prefix web run desktop       # build and launch the Electron app locally
+npm --prefix web run desktop:mac   # package macOS .dmg / .zip in web/release/
+npm --prefix web run desktop:win   # package Windows NSIS installer in web/release/
+```
 
 ## Settings
 
