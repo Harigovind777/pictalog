@@ -4,8 +4,8 @@ import type {
   User, Variant,
 } from './types'
 
-/** Empty in the browser (Vite proxies /api); an absolute server URL in the desktop and mobile apps. */
-export const API_BASE: string = import.meta.env.VITE_API_BASE ?? ''
+/** Empty in the browser (Vite proxies /api); an absolute server URL in hosted, desktop and mobile apps. */
+export const API_BASE: string = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '')
 
 const TOKEN_KEY = 'pictalog.token'
 

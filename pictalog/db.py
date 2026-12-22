@@ -10,6 +10,15 @@ class Base(DeclarativeBase):
     pass
 
 
+def normalize_database_url(url: str) -> str:
+    """Ensure Postgres connection strings use the installed psycopg v3 driver."""
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgres://")
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgresql://")
+    return url
+
+
 def ensure_schema(engine: Engine) -> None:
     """Create missing tables and apply idempotent column migrations for existing databases."""
     Base.metadata.create_all(engine)
@@ -22,6 +31,7 @@ def ensure_schema(engine: Engine) -> None:
 
 
 def make_engine(url: str) -> Engine:
+    url = normalize_database_url(url)
     if url.startswith("sqlite:///"):
         Path(url.removeprefix("sqlite:///")).parent.mkdir(parents=True, exist_ok=True)
         return create_engine(url, connect_args={"check_same_thread": False})

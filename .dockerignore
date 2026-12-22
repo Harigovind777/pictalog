@@ -1,0 +1,15 @@
+.git
+.venv
+.venv.nosync
+data
+data.nosync
+__pycache__
+*.pyc
+.pytest_cache
+.superpowers
+samples
+spike
+tests
+web
+docs
+scripts

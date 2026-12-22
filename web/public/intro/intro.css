@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: "Pictalog Intro";
-  src: url("/intro/anek-latin.woff2") format("woff2-variations");
+  src: url("./anek-latin.woff2") format("woff2-variations");
   font-weight: 100 800;
   font-stretch: 75% 125%;
   font-display: block;

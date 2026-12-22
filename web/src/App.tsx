@@ -54,7 +54,10 @@ const routes: RouteObject[] = [
 ]
 
 // The desktop app loads files from disk, where only hash URLs work.
-const router = import.meta.env.VITE_ROUTER === 'hash' ? createHashRouter(routes) : createBrowserRouter(routes)
+const router =
+  import.meta.env.VITE_ROUTER === 'hash'
+    ? createHashRouter(routes)
+    : createBrowserRouter(routes, { basename: import.meta.env.BASE_URL })
 followNavigationDirection(router)
 
 export default function App() {

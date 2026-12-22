@@ -1,7 +1,8 @@
 import { API_BASE, getToken } from './api'
 
-/** Where shared catalogs are opened. The apps run from a local origin, so they need the real site address. */
-export const PUBLIC_URL: string = import.meta.env.VITE_PUBLIC_URL ?? window.location.origin
+/** Where shared catalogs are opened. Hosted, desktop and mobile builds can override this with VITE_PUBLIC_URL. */
+const defaultPublicUrl = window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, '')
+export const PUBLIC_URL: string = (import.meta.env.VITE_PUBLIC_URL || defaultPublicUrl).replace(/\/$/, '')
 
 export function shareLink(token: string): string {
   return `${PUBLIC_URL}/c/${encodeURIComponent(token)}`

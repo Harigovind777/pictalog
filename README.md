@@ -91,9 +91,26 @@ npm --prefix web run desktop:mac   # package macOS .dmg / .zip in web/release/
 npm --prefix web run desktop:win   # package Windows NSIS installer in web/release/
 ```
 
+## Host it online (GitHub Pages + Render + Supabase)
+
+- **Web UI (GitHub Pages):** `.github/workflows/pages.yml` automatically builds and deploys `web/` to
+  `https://harigovind777.github.io/pictalog/` on every push to `main`.
+- **API server (Render Blueprint):** `render.yaml` and `Dockerfile` deploy the FastAPI backend from this GitHub repo
+  on Render's free tier (`healthCheckPath: /api/health`).
+- **Database & storage (Supabase):** set `PICTALOG_DATABASE_URL` to your Supabase Postgres URI and
+  `PICTALOG_S3_BUCKET`, `PICTALOG_S3_ENDPOINT_URL`, `PICTALOG_S3_REGION`, `PICTALOG_S3_ACCESS_KEY_ID`, and
+  `PICTALOG_S3_SECRET_ACCESS_KEY` to your Supabase Storage S3 credentials in Render.
+- **Connect Pages to the API:** add a GitHub Actions repository variable `PICTALOG_API_URL` (e.g.
+  `https://pictalog-api.onrender.com`) in **Settings → Secrets and variables → Actions → Variables** and re-run the
+  Pages workflow.
+- **Mac image helper:** point your Mac helper at the live server with
+  `PICTALOG_HELPER_SERVER_URL=https://pictalog-api.onrender.com` and `PICTALOG_HELPER_WORKER_TOKEN=<token from Render>`.
+
 ## Settings
 
-Server (`PICTALOG_…`): `DATABASE_URL`, `STORAGE_DIR`, `SECRET_KEY`, `WORKER_TOKEN`, `MAX_UPLOAD_MB` (25).
+Server (`PICTALOG_…`): `DATABASE_URL` (SQLite or Postgres), `STORAGE_DIR`, `S3_BUCKET` / `S3_ENDPOINT_URL` /
+`S3_REGION` / `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` / `S3_PREFIX`, `CORS_ORIGINS`, `WEB_DIST_DIR`,
+`SECRET_KEY`, `WORKER_TOKEN`, `MAX_UPLOAD_MB` (25).
 
 Image helper (`PICTALOG_HELPER_…`): `SERVER_URL`, `WORKER_TOKEN`, `OLLAMA_URL`, `IMAGE_MODEL`, `WIDTH`/`HEIGHT` (768),
 `STEPS` (2 is about twice as fast with little visible difference), `TEXT_MODEL` (`qwen3.5:4b`), `VISION` (on: the text
