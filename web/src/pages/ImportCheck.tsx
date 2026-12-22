@@ -16,7 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { dyeFor } from '@/lib/dye'
 import { applyImport, getImport, setMapping } from '@/lib/api'
 import { hasEnoughDetail, removeItem, updateItem } from '@/lib/items'
-import type { ExtractedItem, ImportOut, ItemField } from '@/lib/types'
+import type { Catalog, ExtractedItem, ImportOut, ItemField } from '@/lib/types'
 
 const isReading = (imp?: ImportOut) => imp?.status === 'parsing' || imp?.status === 'needs_ai'
 
@@ -215,7 +215,10 @@ export function ImportCheck() {
 
 /** The import's screens carry their catalog's dye, so the reading card is the catalog's colour. */
 function Page({ children }: { children: React.ReactNode }) {
-  const dye = dyeFor(Number(useParams().id))
+  const catalogId = Number(useParams().id)
+  const queryClient = useQueryClient()
+  const chosen = queryClient.getQueryData<Catalog>(['catalog', catalogId])?.dye
+  const dye = dyeFor(catalogId, chosen)
   return (
     <main data-dye={dye} className="mx-auto max-w-7xl px-2 py-4 sm:px-6 sm:py-8">
       {/* A working screen: everything on one white sheet over the wall of catalogs. */}

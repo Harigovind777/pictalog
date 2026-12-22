@@ -4,8 +4,20 @@ import { createContext } from 'react'
 export const DYES = ['indigo', 'rani', 'turmeric', 'peacock', 'madder', 'henna', 'marigold', 'catechu'] as const
 export type Dye = (typeof DYES)[number]
 
-/** A catalog keeps its colour on the owner's screens and its shared page alike. */
-export function dyeFor(catalogId: number): Dye {
+export const DYE_LABELS: Record<Dye, string> = {
+  indigo: 'Indigo',
+  rani: 'Rani pink',
+  turmeric: 'Turmeric',
+  peacock: 'Peacock',
+  madder: 'Madder',
+  henna: 'Henna',
+  marigold: 'Marigold',
+  catechu: 'Catechu',
+}
+
+/** A catalog keeps its colour on the owner's screens and its shared page alike. Owners can override the default. */
+export function dyeFor(catalogId: number, chosen?: Dye | null): Dye {
+  if (chosen && DYES.includes(chosen)) return chosen
   return DYES[Math.abs(catalogId) % DYES.length]
 }
 

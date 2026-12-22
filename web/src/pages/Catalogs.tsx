@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { CatalogWall } from '@/components/CatalogWall'
+import { DyePicker } from '@/components/DyePicker'
 import { SampleCovers } from '@/components/SampleCovers'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -14,6 +15,7 @@ import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { createCatalog } from '@/lib/api'
+import type { Dye } from '@/lib/dye'
 import { firstLanguagesVisit, LANGUAGES } from '@/lib/languages'
 import { fadeInUp, stagger } from '@/lib/motion'
 import { shelfMemory } from '@/lib/page-transitions'
@@ -120,8 +122,9 @@ function NewCatalogDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
   const navigate = useNavigate()
   const [name, setName] = useState('')
   const [currency, setCurrency] = useState('₹')
+  const [dye, setDye] = useState<Dye | null>(null)
   const mutation = useMutation({
-    mutationFn: () => createCatalog(name.trim(), currency.trim()),
+    mutationFn: () => createCatalog(name.trim(), currency.trim(), dye),
     onSuccess: (catalog) => {
       shelfMemory.catalogId = catalog.id
       navigate(`/catalogs/${catalog.id}`, { viewTransition: true })
@@ -150,6 +153,10 @@ function NewCatalogDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
             <Label htmlFor="catalog-currency">Currency symbol</Label>
             <Input id="catalog-currency" value={currency} onChange={(e) => setCurrency(e.target.value)} maxLength={8} className="w-28" />
             <p className="text-sm text-muted-foreground">Added to prices that are written as plain numbers.</p>
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="catalog-dye">Colour</Label>
+            <DyePicker id="catalog-dye" value={dye} onChange={setDye} />
           </div>
           <DialogFooter>
             <Button type="submit" size="lg" disabled={mutation.isPending || !name.trim()}>

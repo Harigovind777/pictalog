@@ -5,6 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, EmailStr, Field
 
+from pictalog.dyes import DyeName
 from pictalog.models import Catalog, Product, User, Variant
 
 
@@ -46,11 +47,13 @@ class AuthOut(BaseModel):
 class CatalogIn(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     currency: str = Field(default="", max_length=8)
+    dye: DyeName | None = None
 
 
 class CatalogUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=200)
     currency: str | None = Field(default=None, max_length=8)
+    dye: DyeName | None = None
 
 
 class CoverOut(BaseModel):
@@ -62,6 +65,7 @@ class CatalogSummary(BaseModel):
     id: int
     name: str
     currency: str
+    dye: DyeName | None
     product_count: int
     variant_count: int
     updated_at: datetime
@@ -73,6 +77,7 @@ class CatalogSummary(BaseModel):
             id=catalog.id,
             name=catalog.name,
             currency=catalog.currency,
+            dye=catalog.dye,  # type: ignore[arg-type]
             product_count=len(catalog.products),
             variant_count=sum(len(p.variants) for p in catalog.products),
             updated_at=catalog.updated_at,
@@ -150,6 +155,7 @@ class CatalogOut(BaseModel):
     id: int
     name: str
     currency: str
+    dye: DyeName | None
     share_enabled: bool
     share_token: str | None
     products: list[ProductOut]
@@ -162,6 +168,7 @@ class CatalogOut(BaseModel):
             id=catalog.id,
             name=catalog.name,
             currency=catalog.currency,
+            dye=catalog.dye,  # type: ignore[arg-type]
             share_enabled=catalog.share_enabled,
             share_token=catalog.share_token,
             products=[ProductOut.of(p) for p in catalog.products],

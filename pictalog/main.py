@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from pictalog.api import auth_routes, catalogs, files, imports, share, variants, worker
 from pictalog.config import Settings
-from pictalog.db import Base, make_engine, make_sessionmaker
+from pictalog.db import ensure_schema, make_engine, make_sessionmaker
 from pictalog.storage import LocalStorage
 
 
@@ -15,7 +15,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        Base.metadata.create_all(engine)
+        ensure_schema(engine)
         yield
         engine.dispose()
 

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { CatalogBrowser } from '@/components/CatalogBrowser'
+import { DyePicker } from '@/components/DyePicker'
 import { useHelperOnline } from '@/components/HelperStatus'
 import { ShareDialog } from '@/components/ShareDialog'
 import { UploadButton, UploadDropzone } from '@/components/UploadButton'
@@ -22,7 +23,7 @@ import { assetUrl, deleteCatalog, pdfUrl, regenerate, updateCatalog, uploadVaria
 import { coversOf, imageProgress, isWorking } from '@/lib/catalog'
 import { easeOut } from '@/lib/motion'
 import { shelfMemory } from '@/lib/page-transitions'
-import { DyeContext, dyeFor } from '@/lib/dye'
+import { DyeContext, dyeFor, type Dye } from '@/lib/dye'
 import { downloadWithAuth } from '@/lib/links'
 import { catalogQuery } from '@/lib/queries'
 import { textProps } from '@/lib/script'
@@ -92,7 +93,7 @@ export function CatalogView() {
   const variantCount = catalog.products.reduce((n, p) => n + p.variants.length, 0)
   const progress = imageProgress(catalog.counts)
   const making = progress.done < progress.total && isWorking(catalog.counts)
-  const dye = dyeFor(catalog.id)
+  const dye = dyeFor(catalog.id, catalog.dye)
 
   async function downloadPdf() {
     try {
@@ -165,17 +166,19 @@ export function CatalogView() {
               </div>
             )}
 
-            {catalog.products.length > 0 && (
-              <div className="flex flex-wrap gap-2 max-sm:[&>button]:px-3">
-                <UploadButton catalogId={id} label="Upload new file" shortLabel="Upload" variant="dye" />
-                <ShareDialog catalog={catalog} variant="dye-outline" />
-                <Button variant="dye-outline" onClick={downloadPdf}>
-                  <Download />
-                  PDF
-                </Button>
-                <CatalogMenu onEdit={() => setEditing(true)} onDelete={() => setConfirmDelete(true)} />
-              </div>
-            )}
+            <div className="flex flex-wrap gap-2 max-sm:[&>button]:px-3">
+              {catalog.products.length > 0 && (
+                <>
+                  <UploadButton catalogId={id} label="Upload new file" shortLabel="Upload" variant="dye" />
+                  <ShareDialog catalog={catalog} variant="dye-outline" />
+                  <Button variant="dye-outline" onClick={downloadPdf}>
+                    <Download />
+                    PDF
+                  </Button>
+                </>
+              )}
+              <CatalogMenu onEdit={() => setEditing(true)} onDelete={() => setConfirmDelete(true)} />
+            </div>
           </div>
 
           {covers.length > 0 && (
@@ -207,7 +210,7 @@ export function CatalogView() {
         )}
       </div>
 
-      <EditCatalogDialog catalog={catalog} open={editing} onOpenChange={setEditing} />
+      <EditCatalogDialog key={editing ? `edit-${catalog.id}` : 'closed'} catalog={catalog} open={editing} onOpenChange={setEditing} />
       <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -237,7 +240,7 @@ function CatalogMenu({ onEdit, onDelete }: { onEdit: () => void; onDelete: () =>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onSelect={onEdit}>Rename or change currency</DropdownMenuItem>
+        <DropdownMenuItem onSelect={onEdit}>Catalog details & colour</DropdownMenuItem>
         <DropdownMenuItem variant="destructive" onSelect={onDelete}>
           Delete catalog
         </DropdownMenuItem>
@@ -250,8 +253,10 @@ function EditCatalogDialog({ catalog, open, onOpenChange }: { catalog: Catalog; 
   const queryClient = useQueryClient()
   const [name, setName] = useState(catalog.name)
   const [currency, setCurrency] = useState(catalog.currency)
+  const [dye, setDye] = useState<Dye | null>(catalog.dye)
+
   const mutation = useMutation({
-    mutationFn: () => updateCatalog(catalog.id, { name: name.trim(), currency: currency.trim() }),
+    mutationFn: () => updateCatalog(catalog.id, { name: name.trim(), currency: currency.trim(), dye }),
     onSuccess: (updated) => {
       queryClient.setQueryData(['catalog', catalog.id], updated)
       void queryClient.invalidateQueries({ queryKey: ['catalogs'] })
@@ -280,6 +285,10 @@ function EditCatalogDialog({ catalog, open, onOpenChange }: { catalog: Catalog; 
           <div className="grid gap-2">
             <Label htmlFor="edit-currency">Currency symbol</Label>
             <Input id="edit-currency" value={currency} onChange={(e) => setCurrency(e.target.value)} maxLength={8} className="w-28" />
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="edit-dye">Colour</Label>
+            <DyePicker id="edit-dye" value={dye} fallback={dyeFor(catalog.id)} onChange={setDye} />
           </div>
           <DialogFooter>
             <Button type="submit" size="lg" disabled={mutation.isPending || !name.trim()}>

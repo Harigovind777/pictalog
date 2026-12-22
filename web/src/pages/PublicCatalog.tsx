@@ -28,7 +28,7 @@ export function PublicCatalog() {
 
   const logo = assetUrl(catalog?.logo_url)
   const covers = coversOf(catalog?.products ?? []).map((c) => ({ ...c, url: assetUrl(c.url) ?? c.url }))
-  const dye = catalog ? dyeFor(catalog.id) : undefined
+  const dye = catalog ? dyeFor(catalog.id, catalog.dye) : undefined
   return (
     <div className="min-h-svh">
       <CatalogShuffle />

@@ -28,7 +28,7 @@ def list_catalogs(user: User = Depends(current_user), db: Session = Depends(get_
 
 @router.post("", status_code=201)
 def create_catalog(body: CatalogIn, user: User = Depends(current_user), db: Session = Depends(get_db)) -> CatalogOut:
-    catalog = Catalog(user_id=user.id, name=body.name.strip(), currency=body.currency.strip())
+    catalog = Catalog(user_id=user.id, name=body.name.strip(), currency=body.currency.strip(), dye=body.dye)
     db.add(catalog)
     db.commit()
     return CatalogOut.of(catalog)
@@ -48,6 +48,8 @@ def update_catalog(
         catalog.name = body.name.strip()
     if body.currency is not None:
         catalog.currency = body.currency.strip()
+    if "dye" in body.model_fields_set:
+        catalog.dye = body.dye
     db.commit()
     return CatalogOut.of(catalog)
 

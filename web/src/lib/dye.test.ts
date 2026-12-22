@@ -7,7 +7,14 @@ describe('dyeFor', () => {
   })
 
   it('gives neighbouring catalogs different colours', () => {
-    const dyes = [1, 2, 3, 4, 5, 6, 7, 8].map(dyeFor)
+    const dyes = [1, 2, 3, 4, 5, 6, 7, 8].map((id) => dyeFor(id))
     expect(new Set(dyes).size).toBe(DYES.length)
+  })
+
+  it('uses the owner chosen colour when provided, and falls back when null', () => {
+    const fallback = dyeFor(1)
+    const other = DYES.find((d) => d !== fallback)!
+    expect(dyeFor(1, other)).toBe(other)
+    expect(dyeFor(1, null)).toBe(fallback)
   })
 })

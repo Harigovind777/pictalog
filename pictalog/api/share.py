@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from pictalog.api.catalogs import get_owned_catalog
 from pictalog.auth import current_user
 from pictalog.db import get_db
+from pictalog.dyes import DyeName
 from pictalog.models import Catalog, User
 from pictalog.pdf import render_catalog_pdf
 from pictalog.schemas import CatalogOut, ProductOut, file_url
@@ -29,6 +30,7 @@ class PublicCatalogOut(BaseModel):
     id: int
     name: str
     currency: str
+    dye: DyeName | None
     products: list[ProductOut]
     counts: dict[str, int]
     company_name: str
@@ -75,6 +77,7 @@ def public_catalog(token: str, db: Session = Depends(get_db)) -> PublicCatalogOu
         id=out.id,
         name=out.name,
         currency=out.currency,
+        dye=out.dye,
         products=out.products,
         counts=out.counts,
         company_name=catalog.user.company_name,

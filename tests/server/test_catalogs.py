@@ -20,7 +20,60 @@ def test_update_catalog(client, signup):
     cid = client.post("/api/catalogs", json={"name": "Summer"}, headers=h).json()["id"]
     r = client.patch(f"/api/catalogs/{cid}", json={"name": "Winter", "currency": "$"}, headers=h)
     assert r.status_code == 200
-    assert r.json()["name"] == "Winter" and r.json()["currency"] == "$"
+    assert r.json()["name"] == "Winter" and r.json()["currency"] == "$" and r.json()["dye"] is None
+
+
+def test_catalog_dye_picker_and_reset(client, signup):
+    h = signup()
+    created = client.post("/api/catalogs", json={"name": "Spices", "dye": "turmeric"}, headers=h)
+    assert created.status_code == 201
+    cid = created.json()["id"]
+    assert created.json()["dye"] == "turmeric"
+
+    # Renaming without sending dye preserves the chosen dye.
+    renamed = client.patch(f"/api/catalogs/{cid}", json={"name": "Kerala Spices"}, headers=h)
+    assert renamed.status_code == 200
+    assert renamed.json()["dye"] == "turmeric"
+
+    # Changing dye updates summary, detail, and public share payload.
+    recoloured = client.patch(f"/api/catalogs/{cid}", json={"dye": "peacock"}, headers=h)
+    assert recoloured.status_code == 200
+    assert recoloured.json()["dye"] == "peacock"
+    assert client.get("/api/catalogs", headers=h).json()[0]["dye"] == "peacock"
+    token = client.post(f"/api/catalogs/{cid}/share", json={"enabled": True}, headers=h).json()["share_token"]
+    assert client.get(f"/api/public/{token}").json()["dye"] == "peacock"
+
+    # Sending dye=null resets back to id-based default.
+    reset = client.patch(f"/api/catalogs/{cid}", json={"dye": None}, headers=h)
+    assert reset.status_code == 200
+    assert reset.json()["dye"] is None
+
+    # Invalid dye names are rejected.
+    bad = client.patch(f"/api/catalogs/{cid}", json={"dye": "neon"}, headers=h)
+    assert bad.status_code == 422
+
+
+def test_ensure_schema_adds_dye_column_to_existing_db(tmp_path):
+    from sqlalchemy import inspect, text
+
+    from pictalog.db import ensure_schema, make_engine
+
+    engine = make_engine(f"sqlite:///{tmp_path}/legacy.db")
+    with engine.begin() as conn:
+        conn.execute(
+            text(
+                "CREATE TABLE catalogs ("
+                "id INTEGER PRIMARY KEY, user_id INTEGER, name VARCHAR(200), "
+                "currency VARCHAR(8), share_enabled BOOLEAN, share_token VARCHAR(64), "
+                "created_at DATETIME, updated_at DATETIME)"
+            )
+        )
+    assert "dye" not in {c["name"] for c in inspect(engine).get_columns("catalogs")}
+    ensure_schema(engine)
+    assert "dye" in {c["name"] for c in inspect(engine).get_columns("catalogs")}
+    # Idempotent on repeat runs.
+    ensure_schema(engine)
+    engine.dispose()
 
 
 def test_other_company_gets_404(client, signup):

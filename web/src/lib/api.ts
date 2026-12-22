@@ -1,3 +1,4 @@
+import type { Dye } from './dye'
 import type {
   AuthOut, Catalog, CatalogSummary, ExtractedItem, HelperStatus, ImportOut, ItemField, PublicCatalog, ShareOut,
   User, Variant,
@@ -91,9 +92,10 @@ export const uploadLogo = (file: File) => apiUpload<User>('/api/auth/me/logo', f
 
 // Catalogs
 export const listCatalogs = () => api<CatalogSummary[]>('/api/catalogs')
-export const createCatalog = (name: string, currency: string) => api<Catalog>('/api/catalogs', json('POST', { name, currency }))
+export const createCatalog = (name: string, currency: string, dye?: Dye | null) =>
+  api<Catalog>('/api/catalogs', json('POST', { name, currency, ...(dye !== undefined ? { dye } : {}) }))
 export const getCatalog = (id: number) => api<Catalog>(`/api/catalogs/${id}`)
-export const updateCatalog = (id: number, changes: { name?: string; currency?: string }) =>
+export const updateCatalog = (id: number, changes: { name?: string; currency?: string; dye?: Dye | null }) =>
   api<Catalog>(`/api/catalogs/${id}`, json('PATCH', changes))
 export const deleteCatalog = (id: number) => api<void>(`/api/catalogs/${id}`, { method: 'DELETE' })
 export const setShare = (id: number, enabled: boolean) => api<ShareOut>(`/api/catalogs/${id}/share`, json('POST', { enabled }))

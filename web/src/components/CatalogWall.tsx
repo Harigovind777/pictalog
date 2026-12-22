@@ -39,7 +39,7 @@ export function CatalogWall({ catalogs }: { catalogs: CatalogSummary[] }) {
               className="group grid gap-2.5 rounded-[1.125rem] bg-white p-1.5 pb-3 shadow-[0_1px_2px_rgb(27_33_96/0.06)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
             >
               <CatalogCover
-                dye={dyeFor(c.id)}
+                dye={dyeFor(c.id, c.dye)}
                 covers={c.covers.map((cover) => ({ ...cover, url: assetUrl(cover.url) ?? cover.url }))}
                 emptyText={c.product_count === 0 ? 'Upload a product list to fill this catalog' : 'Photos are on their way'}
                 title={c.name}

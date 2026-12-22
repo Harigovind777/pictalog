@@ -31,6 +31,7 @@ class Catalog(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     name: Mapped[str] = mapped_column(String(200))
     currency: Mapped[str] = mapped_column(String(8), default="")
+    dye: Mapped[str | None] = mapped_column(String(20), default=None)
     share_enabled: Mapped[bool] = mapped_column(default=False)
     share_token: Mapped[str | None] = mapped_column(String(64), unique=True, default=None)
     created_at: Mapped[datetime] = mapped_column(default=utcnow)

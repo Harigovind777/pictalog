@@ -1,4 +1,5 @@
 // Mirrors the server's response models (pictalog/schemas.py and the api/ modules).
+import type { Dye } from './dye'
 
 export type User = { id: number; email: string; company_name: string; logo_url: string | null }
 export type AuthOut = { token: string; user: User }
@@ -34,6 +35,7 @@ export type CatalogSummary = {
   id: number
   name: string
   currency: string
+  dye: Dye | null
   product_count: number
   variant_count: number
   updated_at: string
@@ -47,6 +49,7 @@ export type Catalog = {
   id: number
   name: string
   currency: string
+  dye: Dye | null
   share_enabled: boolean
   share_token: string | null
   products: Product[]
