@@ -28,8 +28,9 @@ def test_urdu_numbers_are_not_turned_around():
 
 def test_layout_uses_a_font_for_each_script():
     fonts = [p.font for p in layout("Tea चाय டீ", 10)]
-    assert fonts == ["DejaVuSans", "DejaVuSans", "NotoSansDevanagari-Regular", "DejaVuSans", "NotoSansTamil-Regular"]
-    assert layout("चाय", 10, bold=True)[0].font == "NotoSansDevanagari-Bold"
+    assert fonts == ["AnekLatin-Regular", "AnekLatin-Regular", "AnekDevanagari-Regular", "AnekLatin-Regular", "AnekTamil-Regular"]
+    assert layout("चाय", 10, bold=True)[0].font == "AnekDevanagari-Bold"
+    assert layout("Tea", 10, bold=True, condensed=True)[0].font == "AnekLatin-CondensedBold"
 
 
 def test_shaped_text_is_narrower_than_its_letters():
@@ -52,6 +53,6 @@ def test_draw_embeds_the_script_fonts():
     draw(c, 300, 500, "बनारसी साड़ी · பட்டுப் புடவை · قمیص", 12, align="centre")
     c.save()
     pdf = buf.getvalue()
-    for name in (b"NotoSansDevanagari", b"NotoSansTamil", b"NotoSansArabic"):
+    for name in (b"AnekDevanagari", b"AnekTamil", b"NotoSansArabic"):
         assert name in pdf
     assert pypdfium2.PdfDocument(pdf)[0].get_textpage().count_chars() > 0

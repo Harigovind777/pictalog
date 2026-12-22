@@ -1,8 +1,8 @@
 """Text for the printed catalog in English and any of India's scripts.
 
 ReportLab draws with one font at a time and doesn't join letters by itself. So text is split into runs of one script,
-each run gets a Noto font that has its letters, and HarfBuzz shapes the run so that क + ् + ष prints as क्ष. Urdu,
-Kashmiri and Sindhi runs read right to left and are put in visual order here."""
+each run gets an Anek font (or Noto for Urdu, Santali and Manipuri, which Anek doesn't draw), and HarfBuzz shapes the
+run so that क + ् + ष prints as क्ष. Urdu, Kashmiri and Sindhi runs read right to left and are put in visual order here."""
 
 import re
 import unicodedata
@@ -15,9 +15,10 @@ from reportlab.pdfbase.ttfonts import TTFont, shapeFragWord
 from reportlab.pdfgen.canvas import Canvas
 
 FONT_DIR = Path(__file__).parent / "fonts"
-BASE = {False: "DejaVuSans", True: "DejaVuSans-Bold"}  # Latin, digits, ₹ € £ and punctuation
+ANEK_DIR = FONT_DIR / "anek"
+NOTO_DIR = FONT_DIR / "noto"
 
-# Noto font name → Unicode blocks it draws.
+# Script name → Unicode blocks it draws.
 SCRIPTS: dict[str, list[tuple[int, int]]] = {
     "Devanagari": [(0x0900, 0x097F), (0xA8E0, 0xA8FF), (0x1CD0, 0x1CFF)],
     "Bengali": [(0x0980, 0x09FF)],
@@ -32,6 +33,22 @@ SCRIPTS: dict[str, list[tuple[int, int]]] = {
     "OlChiki": [(0x1C50, 0x1C7F)],
     "MeeteiMayek": [(0xAAE0, 0xAAFF), (0xABC0, 0xABFF)],
 }
+
+# Anek covers Latin (None) and nine Indian scripts; Urdu, Santali and Manipuri fall back to Noto.
+ANEK_FAMILY: dict[str | None, str] = {
+    None: "AnekLatin",
+    "Devanagari": "AnekDevanagari",
+    "Bengali": "AnekBangla",
+    "Gurmukhi": "AnekGurmukhi",
+    "Gujarati": "AnekGujarati",
+    "Oriya": "AnekOdia",
+    "Tamil": "AnekTamil",
+    "Telugu": "AnekTelugu",
+    "Kannada": "AnekKannada",
+    "Malayalam": "AnekMalayalam",
+}
+NOTO_SCRIPTS = ("Arabic", "OlChiki", "MeeteiMayek")
+
 RIGHT_TO_LEFT = {"Arabic"}
 _JOINERS = "‌‍"  # zero-width (non-)joiners shape with the letters around them
 _DANDAS = "।॥"  # full stops shared by most Indian scripts
@@ -44,21 +61,26 @@ def _script(ch: str) -> str | None:
     return next((name for name, blocks in SCRIPTS.items() if any(lo <= code <= hi for lo, hi in blocks)), None)
 
 
-def font_name(script: str | None, bold: bool) -> str:
-    if script is None:
-        return BASE[bold]
-    return f"NotoSans{script}-{'Bold' if bold else 'Regular'}"
+def font_name(script: str | None, bold: bool, condensed: bool = False) -> str:
+    family = ANEK_FAMILY.get(script)
+    if family is not None:
+        if condensed:
+            return f"{family}-CondensedBold"
+        return f"{family}-{'Bold' if bold else 'Regular'}"
+    return f"NotoSans{script}-{'Bold' if (bold or condensed) else 'Regular'}"
 
 
 def register_fonts() -> None:
-    if BASE[False] in pdfmetrics.getRegisteredFontNames():
+    if "AnekLatin-Regular" in pdfmetrics.getRegisteredFontNames():
         return
-    pdfmetrics.registerFont(TTFont(BASE[False], str(FONT_DIR / "DejaVuSans.ttf")))
-    pdfmetrics.registerFont(TTFont(BASE[True], str(FONT_DIR / "DejaVuSans-Bold.ttf")))
-    for script in SCRIPTS:
-        for bold in (False, True):
-            name = font_name(script, bold)
-            pdfmetrics.registerFont(TTFont(name, str(FONT_DIR / "noto" / f"{name}.ttf")))
+    for family in ANEK_FAMILY.values():
+        for style in ("Regular", "Bold", "CondensedBold"):
+            name = f"{family}-{style}"
+            pdfmetrics.registerFont(TTFont(name, str(ANEK_DIR / f"{name}.ttf")))
+    for script in NOTO_SCRIPTS:
+        for style in ("Regular", "Bold"):
+            name = f"NotoSans{script}-{style}"
+            pdfmetrics.registerFont(TTFont(name, str(NOTO_DIR / f"{name}.ttf")))
 
 
 def runs(text: str) -> list[tuple[str | None, str]]:
@@ -123,20 +145,20 @@ class Piece:
     width: float
 
 
-def layout(text: str, size: float, bold: bool = False) -> list[Piece]:
+def layout(text: str, size: float, bold: bool = False, condensed: bool = False) -> list[Piece]:
     register_fonts()
     pieces = []
     for script, part in visual_order(runs(text)):
-        font = font_name(script, bold)
-        width = pdfmetrics.stringWidth(part, font, size)
+        font = font_name(script, bold, condensed=condensed)
+        piece_width = pdfmetrics.stringWidth(part, font, size)
         if script and not _ARABIC_DIGITS.fullmatch(part):  # HarfBuzz would turn Urdu numbers around
-            width, (_, part) = shapeFragWord([width, (ABag(fontName=font, fontSize=size), part)], force=True)
-        pieces.append(Piece(font, part, width))
+            piece_width, (_, part) = shapeFragWord([piece_width, (ABag(fontName=font, fontSize=size), part)], force=True)
+        pieces.append(Piece(font, part, piece_width))
     return pieces
 
 
-def width(text: str, size: float, bold: bool = False) -> float:
-    return sum(p.width for p in layout(text, size, bold))
+def width(text: str, size: float, bold: bool = False, condensed: bool = False) -> float:
+    return sum(p.width for p in layout(text, size, bold, condensed=condensed))
 
 
 def _drop_last_letter(text: str) -> str:
@@ -147,16 +169,61 @@ def _drop_last_letter(text: str) -> str:
     return text
 
 
-def fit(text: str, size: float, max_width: float, bold: bool = False) -> str:
-    if width(text, size, bold) <= max_width:
+def fit(text: str, size: float, max_width: float, bold: bool = False, condensed: bool = False) -> str:
+    if width(text, size, bold, condensed=condensed) <= max_width:
         return text
-    while text and width(text + "…", size, bold) > max_width:
+    while text and width(text + "…", size, bold, condensed=condensed) > max_width:
         text = _drop_last_letter(text)
     return text.rstrip() + "…"
 
 
-def draw(c: Canvas, x: float, y: float, text: str, size: float, bold: bool = False, align: str = "left") -> None:
-    pieces = layout(text, size, bold)
+def wrap(
+    text: str,
+    size: float,
+    max_width: float,
+    max_lines: int = 3,
+    bold: bool = False,
+    condensed: bool = False,
+) -> list[str]:
+    """Word-wrap text into at most `max_lines` lines, fitting the final line with an ellipsis if needed."""
+    words = text.split()
+    if not words:
+        return [""]
+    lines: list[str] = []
+    current = words[0]
+    for word in words[1:]:
+        candidate = f"{current} {word}"
+        if width(candidate, size, bold, condensed=condensed) <= max_width:
+            current = candidate
+        else:
+            lines.append(current)
+            current = word
+            if len(lines) == max_lines - 1:
+                # Pack all remaining words onto the last line and truncate cleanly if needed.
+                idx = words.index(word)
+                break
+    else:
+        lines.append(current)
+        return [fit(line, size, max_width, bold, condensed=condensed) for line in lines[:max_lines]]
+
+    # Rebuild the remaining tail accurately using word positions.
+    consumed = sum(len(line.split()) for line in lines)
+    tail = " ".join(words[consumed:])
+    lines.append(fit(tail, size, max_width, bold, condensed=condensed))
+    return [fit(line, size, max_width, bold, condensed=condensed) for line in lines]
+
+
+def draw(
+    c: Canvas,
+    x: float,
+    y: float,
+    text: str,
+    size: float,
+    bold: bool = False,
+    align: str = "left",
+    condensed: bool = False,
+) -> None:
+    pieces = layout(text, size, bold, condensed=condensed)
     total = sum(p.width for p in pieces)
     x -= {"left": 0, "centre": total / 2, "right": total}[align]
     for piece in pieces:

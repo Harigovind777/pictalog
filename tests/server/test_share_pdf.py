@@ -99,3 +99,33 @@ def test_pdf_survives_broken_image_url(db, catalog, app):
 def test_pdf_empty_catalog(db, catalog, app):
     data = render_catalog_pdf(catalog, catalog.user, app.state.storage)
     assert "This catalog has no products yet" in pdf_text(data)
+
+
+def test_pdf_uses_dyed_cover_indigo_ink_and_anek(db, catalog, app):
+    from pictalog.dyes import PALETTE
+
+    catalog.dye = "turmeric"
+    apply_items(db, catalog, [Item(name="Silk Saree", price_text="₹2499", size="6m", colour="Gold")])
+    data = render_catalog_pdf(catalog, catalog.user, app.state.storage)
+
+    # Anek fonts are embedded in the PDF.
+    assert b"AnekLatinCondensed-Bold" in data
+    assert b"AnekLatin-Bold" in data
+
+    # Cover page carries the catalog's chosen dye colour (turmeric) and product page carries indigo ink.
+    turmeric_rgb = tuple(int(PALETTE["turmeric"].bg[i : i + 2], 16) / 255 for i in (1, 3, 5))
+    indigo_rgb = tuple(int("1B2160"[i : i + 2], 16) / 255 for i in (0, 2, 4))
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
+        assert len(pdf.pages) == 2
+        cover_fills = {
+            tuple(round(v, 3) for v in r["non_stroking_color"])
+            for r in pdf.pages[0].rects
+            if isinstance(r.get("non_stroking_color"), tuple) and len(r["non_stroking_color"]) == 3
+        }
+        assert tuple(round(v, 3) for v in turmeric_rgb) in cover_fills
+        body_text_colors = {
+            tuple(round(v, 3) for v in ch["non_stroking_color"])
+            for ch in pdf.pages[1].chars
+            if isinstance(ch.get("non_stroking_color"), tuple) and len(ch["non_stroking_color"]) == 3
+        }
+        assert tuple(round(v, 3) for v in indigo_rgb) in body_text_colors
